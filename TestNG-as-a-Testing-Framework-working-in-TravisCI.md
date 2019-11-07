@@ -4,16 +4,24 @@ The xml files which execute the test files are saved in this test folder.
 The codestyle was adopted by the google java checkstyle config and is included in the `.idea/codeStyles/Project.xml`, so IntelliJ should automatically use this config.
 The linter also formats code on every push as a pre commit hook.
 
+## How to run and compile the binary?
+- Command line: `mvn clean compile exec:java`
+
 ## How to run the tests? 
 - Command line: `mvn test`
 - IDEA: `testng.xml` (or other..)
 - Travis CI is running the tests automatically when pushing to GitHub
 
 ## How to run the linter manually?
-- Command line: 
+- Command line: `mvn format`
 
+## Dependencies: 
+- `TestNG` for running tests
+- `maven-surefire-plugin` plugin to run the separated test suits as specified by the xml files
+- `flink-connector-kafka` for connecting to kafka
+- `flink-statebackend-rocksdb` for using rocksdb as the flink state backend database
 
-Other Changes: 
-Added the TestNG dependency in our `pom.xml` file. 
-Maven needs the "maven-surefire-plugin"-Plugin to run the separated test suits as specified by the xml files.
-Additional dependencies
+## Test scoped dependencies
+- `mockito-all` for mocking in testing
+- `flink-test-utils` for testing flink stuff
+- `flink-runtime` and `flink-streaming` for running advanced flink tests
