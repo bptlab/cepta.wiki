@@ -10,3 +10,5 @@ Running tests:
 Other Changes: 
 Added the TestNG dependency in our pom.xml file. 
 Maven needs the "maven-surefire-plugin"-Plugin to run the seperated test suits executing by the xml files.
+
+Roman added some dependencies..
