@@ -4,7 +4,7 @@
 
 ## Useful Links
 - https://www.zugverfolgung.com/db-deutsche-bahn
- -> zugverfolgung.com is using this software as a reference
+ ### -> zugverfolgung.com is using this software as a reference
 - https://tracker.geops.ch/
  -> they get there data from this list of GTFS Feeds
 - https://tracker.geops.ch/feeds/
