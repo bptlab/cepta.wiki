@@ -1,6 +1,15 @@
 ## What have I done?
+I was looking fo any information about public transportations and there delays. I moved my way through the links that are listed below. Patrick Brosi in cooperation with Geops (Travic) have visualized all the data form GTFS Feeds where available. 
 
 ## What have I learned
+- GTFS Feeds and GTFS Realtime-Feeds in particular is the data format we would like to have
+
+## What problems occured?
+- there is only a few countries with realtime-data for there train delays (this includes Netherlands and Switzerland), in most other countries only static train data is available
+
+## Possible Proccedings
+- use the realtime-data that is available and correlate it with possible cargo train data, develop the system extensible, that other countries can be added as soon as they are available (Problems: no information about the track the train is on)
+- don't proceed this idea any longer (correlation is too difficult and no certain information can be generated)
 
 ## Useful Links
 - https://www.zugverfolgung.com/db-deutsche-bahn
