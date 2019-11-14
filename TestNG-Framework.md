@@ -1,4 +1,5 @@
 https://testng.org/doc/documentation-main.html
+(https://www.tutorialspoint.com/testng/index.htm)
 
 ## JUnit integration
 - JUnit tests can easily been run in the testNG environment
