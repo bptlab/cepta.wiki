@@ -1,4 +1,4 @@
-# Yes, but not relevant for our project because not much data and difficult to correlate
+Yes, but not relevant for our project because not much data and difficult to correlate
 
 ## What have I done?
 I was looking fo any information about public transportations and there delays. I moved my way through the links that are listed below. Patrick Brosi in cooperation with Geops (Travic) have visualized all the data form GTFS Feeds where available. 
