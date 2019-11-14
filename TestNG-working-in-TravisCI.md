@@ -12,6 +12,13 @@ The linter also formats code on every push as a pre commit hook.
 - IDEA: `testng.xml` (or other..)
 - Travis CI is running the tests automatically when pushing to GitHub
 
+## Travic.yaml
+- doesn't have to be configured further
+- tells travis which language the repository and other basic configurations are
+- executes mavens build file
+  - maven specifies the tests environment and all dependencies
+
+
 ## How to run the linter manually?
 - Command line: `mvn format`
 
