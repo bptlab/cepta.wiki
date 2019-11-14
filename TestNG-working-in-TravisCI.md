@@ -16,7 +16,7 @@ The linter also formats code on every push as a pre commit hook.
 - doesn't have to be configured further
 - tells travis which language the repository and other basic configurations are
 - executes mavens build file
-  - maven specifies the tests environment and all dependencies
+  - maven specifies the test environment and all dependencies
 
 
 ## How to run the linter manually?
