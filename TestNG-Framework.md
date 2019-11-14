@@ -1,5 +1,15 @@
 https://testng.org/doc/documentation-main.html
 
+## JUnit integration
+- JUnit tests can easily been run in the testNG environment
+- just import the needed function into the test class and specify the test as junit in the testng.xml file
+
+```
+import static org.testng.AssertJUnit.assertEquals;
+...
+<test name = "JUnitTests" junit="true">
+```
+
 ## Annotations
 **@BeforeSuite**
 The annotated method will be run only once before all tests in this suite have run.
@@ -85,20 +95,61 @@ singleThreaded	If set to true, all the methods on this test class are guaranteed
 - threadPoolSize: The size of the thread pool for this method. The method will be invoked from multiple threads as specified by invocationCount.
 Note: this attribute is ignored if invocationCount is not specified
 
-### Benefits of Using Annotations
+### Benefits of Using **TestNG** Annotations
 - TestNG identifies the methods it is interested in, by looking up annotations. Hence, method names are not restricted to any pattern or format.
 - We can pass additional parameters to annotations.
 - Annotations are strongly typed, so the compiler will flag any mistakes right away.
 - Test classes no longer need to extend anything (such as TestCase, for JUnit 3).
 
-## Execution 
-testng.xml or similar needs to be specified
+For further needed knowledge please read in the documentation specified on the top.
 
-Example form our test testing: 
+## Execution 
+testng.xml (or similar other file name) needs to be specified for a test suite and can be executed separately with this file or all test-suites specified in the maven-sunfire-plugin via mvn test and automatically with TravisCI
+
+**Example form our test testing:** 
+- test class:
 ```
+public class ExampleTests {
+  @Test(groups = {"active"})
+  public void printSomethingUnnecessary() {
+    System.out.println("Test method one");
+  }
+
+  @Test(groups = {"active"})
+  public void printSomethingUnnecessary1() {
+    Assert.assertEquals(1, 1);
+  }
+
+  @Test(groups = {"active"})
+  public void printSomethingUnnecessary2() {
+    Assert.assertEquals(1, 1);
+  }
+
+  @Test(groups = {"active"})
+  public void printSomethingUnnecessary3() {
+    Assert.assertEquals(1, 1);
+  }
+
+  // Failing test, is representable as a bad example and TravisCI will fail the build
+
+  @Test(groups = {"broken"})
+  public void testMethodTwo() {
+    Assert.assertEquals(1, 2);
+  }
+
+  @Test(groups = {"broken"})
+  public void printSomethingUnnecessaryToo() {
+    System.out.println("Test method two");
+  }
+}
+```
+- testng.xml
+```
+<?xml version = "1.0" encoding = "UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
 <suite name="SuiteTest" verbose="1">
     <test name="Tests">
-       // groups can be defined as Parameter in @Test method (@Test(groups = { "functest" }))
+       // groups can be defined as Parameter in @Test method (@Test(groups = { "active" })) and clustered in the define tag to a "super"-group
         <groups>
             <define name="include-group">
                 <include name="active" />
@@ -106,12 +157,14 @@ Example form our test testing:
             <define name="exclude-group">
                 <include name="broken" />
             </define>
+            // they can be either executed of not while running the tests
             <run>
                 <include name="include-group" />
                 <exclude name="exclude-group" />
             </run>
         </groups>
         <classes>
+            //specified test class
             <class name="org.bptlab.cepta.ExampleTests" />
         </classes>
     </test>
@@ -158,24 +211,17 @@ public class DotTestListener extends TestListenerAdapter {
 
   @Override
   public void onFinish(ITestContext testContext) {
-    newLine(2);
+    // what should happen after finishing all tests
   }
 
   @Override
   public void onStart(ITestContext testContext) {
-    newLine(1);
+    // what should happen at the beginning of testing start
   }
 
   private void log(String string) {
     System.out.print(string);
     if (++m_count % 40 == 0) {
-      System.out.println("");
-    }
-  }
-
-  private void newLine(Integer count) {
-    Integer i = 0;
-    for (; i < count; i++) {
       System.out.println("");
     }
   }
