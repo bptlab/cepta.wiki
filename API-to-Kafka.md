@@ -5,8 +5,9 @@ For that we build a simple API to Kafka example which makes calls to the Openwea
 # Constants
 We used self-explanatory names in this example.
 ## Kafka
+
 `
-public interface KafkaConstants {
+ public interface KafkaConstants {
     String KAFKA_BROKERS = "localhost:9092";
 
     Integer MESSAGE_COUNT = 100;
@@ -24,8 +25,9 @@ public interface KafkaConstants {
     String OFFSET_RESET_EARLIER = "earliest";
 
     Integer MAX_POLL_RECORDS = 1;
-}
+ }
 `
+
 # Avro Schema and Code Generation
 ## Create Schema
 To create a schema for your data you build a .avsc file named like your data. There you specify the namespace, attributes and so on. You do that in JSON format.
