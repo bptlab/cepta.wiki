@@ -1,7 +1,7 @@
 # Introduction
 We want to read data from a database table to Kafka. Because we want to see that it works we also build a Consumer which subscribes to Kafka and sends the data to the console.
 
-But if you want to continue using the data in Flink you can stop after the Serializer. (And continue in "Getting Data from Kafka to Flink")
+But if you want to continue using the data in Flink you can stop after the Serializer. (And continue in "Get Data from Kafka to Flink")
 
 To make it easier to understand we will use a simple example. The data we use is TrainData which has an id (int) and a name (string).
 
@@ -94,7 +94,7 @@ generated stuff lands in cepta -> src -> target -> generated-sources -> avro -->
 ### Beware!!! 
 If you want to use your own consumer (as described further down):
 If you have attributes with the type String you have to replace "charsequence" in the data class with "String".
-Don't do that if you want to continue with "Getting Data from Kafka to Flink".
+Don't do that if you want to continue with "Get Data from Kafka to Flink".
 
 # Producer
 To send data into the Kafka queue we need a producer. It can look like the following. _fetchNextData()_ and _connect()_ are functions you can implement by yourself. They connect to a database and fetch the next entry from a table you specify in the constant TABLE_NAME.
