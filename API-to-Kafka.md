@@ -6,7 +6,7 @@ For that we build a simple API to Kafka example which makes calls to the Openwea
 We used self-explanatory names in this example.
 ## Kafka
 
-`
+```
  public interface KafkaConstants {
     String KAFKA_BROKERS = "localhost:9092";
 
@@ -26,7 +26,7 @@ We used self-explanatory names in this example.
 
     Integer MAX_POLL_RECORDS = 1;
  }
-`
+```
 
 # Avro Schema and Code Generation
 ## Create Schema
