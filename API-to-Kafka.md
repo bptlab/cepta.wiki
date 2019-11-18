@@ -31,7 +31,7 @@ We used self-explanatory names in this example.
 # Avro Schema and Code Generation
 ## Create Schema
 To create a schema for your data you build a .avsc file named like your data. There you specify the namespace, attributes and so on. You do that in JSON format.
-`
+```
 {"namespace": "connectors.consumer_producer",
  "type": "record",
  "name": "WeatherData",
@@ -40,12 +40,12 @@ To create a schema for your data you build a .avsc file named like your data. Th
     {"name": "Temperature", "type": "int"}
     ]
 }
-`
+```
 ## Generate Java-Class
 
 With the avro plugin you can generate a WeatherData.java (or other data class ;-) ) file from a WeatherData.avsc file.
 
-`
+```
 <!-- for Avro code generation
 generate with mvn clean avro:schema
 generated stuff lands in cepta -> src -> target -> generated-sources -> avro -->
@@ -66,7 +66,7 @@ generated stuff lands in cepta -> src -> target -> generated-sources -> avro -->
 		</execution>
 	</executions>
 </plugin>
-`
+```
 
 **Beware!!!**
 
@@ -74,7 +74,7 @@ If you have attributes with the type String you have to replace "charsequence" i
 
 # Producer
 In order to get data into kafka we need a producer(WeatherDataProducer.java). This is a generic one, that does the job by first creating a producer and then, surprise, running it.
-`
+```
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.serialization.LongSerializer;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -131,7 +131,7 @@ public class WeatherDataProducer {
 
 }
 
-`
+```
 This class also gets a list of cities we want to get the weather of and with that tries to make the API call for which we need the WeatherAPI.java class.
 # WeatherAPI
 This class provides different methods for API calls. They all have in common that they first need to create an object of the OWM class with your OWM-API-key. After that, you can use one of the many methods OWM provides to get whatever data you need from them. 
@@ -146,7 +146,7 @@ To make this work, you need to first download the owm-library from [here](https:
 7. choose the wanted folder
 
 Your code should look somewhat like this:
-`
+```
 import net.aksingh.owmjapis.api.APIException;
 import net.aksingh.owmjapis.core.OWM;
 import net.aksingh.owmjapis.model.CurrentWeather;
@@ -193,9 +193,9 @@ public class WeatherAPI {
     }
 
 }
-`
+```
 There's also the producer runner, that, brace yourself, runs the producer:
-`
+```
 public class ProducerRunner {
 
     public static void main(String[] args) throws Exception {
@@ -206,12 +206,12 @@ public class ProducerRunner {
         WeatherDataProducer.runProducer();
     }
 }
-`
+```
 # Serializer
 
 Sadly it is not enough to just throw the data as it comes from the API directly to Kafka. Therefore, we need a serializer that converts our data to a byte array. We use the avro format for that. That's why we need to reference the schema from our data class .
 
-`
+```
 public class WeatherDataSerializer implements Serializer<WeatherData> {
     // serializes WeatherData
 
@@ -243,13 +243,13 @@ public class WeatherDataSerializer implements Serializer<WeatherData> {
 
 
 }
-`
+```
 # Consumer
 
 The consumer subscribes to a Kafka topic and prints all the WeatherData it gets to our console.
 
 
-`
+```
 public class WeatherDataConsumer {
     private static Consumer<Long, WeatherData> createTrainDataConsumer() {
         final Properties props = new Properties();
@@ -299,9 +299,9 @@ public class WeatherDataConsumer {
         System.out.println("DONE");
     }
 }
-`
+```
 We also have a consumer runner, that starts the consumer:
-`
+```
 public class ConsumerRunner {
     public static void main(String[] args) throws InterruptedException {
         runConsumer();
@@ -311,13 +311,13 @@ public class ConsumerRunner {
         WeatherDataConsumer.runConsumer();
     }
 }
-`
+```
 
 # Deserializer
 
 But Kafka is stupid and can not send our data in the right format, but only byte array. That's why we need a deserializer to convert it back to WeatherData.
 
-`
+```
 public class WeatherDataDeserializer implements Deserializer<WeatherData> {
 
     @Override
@@ -356,4 +356,4 @@ public class WeatherDataDeserializer implements Deserializer<WeatherData> {
 
 
 }
-`
+```
