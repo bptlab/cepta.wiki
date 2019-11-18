@@ -5,6 +5,29 @@ But if you want to continue using the data in Flink you can stop after the Seria
 
 To make it easier to understand we will use a simple example. The data we use is TrainData which has an id (int) and a name (string).
 
+# Dependencies
+You need the following maven dependencies in your pom.xml
+```
+<!-- gson for converting json to object and vice versa -->
+<dependency>
+	<groupId>com.google.code.gson</groupId>
+	<artifactId>gson</artifactId>
+	<version>2.3.1</version>
+</dependency>
+<!-- jdbc stuff so we can talk with our postgresql database -->
+<dependency>
+	<groupId>org.postgresql</groupId>
+	<artifactId>postgresql</artifactId>
+	<version>42.2.0</version>
+</dependency>
+<!-- avro deserialization schema-->
+<dependency>
+	<groupId>org.apache.flink</groupId>
+	<artifactId>flink-avro</artifactId>
+	<version>${flink.version}</version>
+</dependency>
+```
+
 # Constants
 The names are self explaining, so we let them speak ;-)
 ## Database
