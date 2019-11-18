@@ -37,15 +37,18 @@ It is possible you need to remove the <scope>compile</scope> tag from some Flink
 Let's take a look at the main method doing the trick.
 ```
 public static void main(String[] args) throws Exception {
+
 	// set up the streaming execution environment
 	final StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
-	Properties properties = new Properties();
+
         // set properties of the consumer
+	Properties properties = new Properties();
 	properties.setProperty("bootstrap.servers", KafkaConstants.KAFKA_BROKERS);
 	properties.setProperty("group.id", KafkaConstants.GROUP_ID_CONFIG);
-        // create consumer that reads TrainData objects from topic "test"
-	FlinkKafkaConsumer011<TrainData> consumer;
-	consumer = new FlinkKafkaConsumer011<TrainData>(KafkaConstants.TOPIC_NAME, AvroDeserializationSchema.forSpecific(TrainData.class), properties);
+
+        // create consumer that reads avro data as TrainData objects from topic "test"
+	FlinkKafkaConsumer011<TrainData> consumer = new FlinkKafkaConsumer011<TrainData>(KafkaConstants.TOPIC_NAME, AvroDeserializationSchema.forSpecific(TrainData.class), properties);
+
         // add consumer as source for data stream
 	DataStream<TrainData> inputStream = env.addSource(consumer);
 
