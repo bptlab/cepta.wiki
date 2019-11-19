@@ -36,7 +36,7 @@ It is possible you need to remove the <scope>compile</scope> tag from some Flink
 
 
 # Get Kafka topic as data source
-Let's take a look at the main method doing the trick.
+Let's take a look at the main method doing the trick. If you have another data class instead of TrainData, then replace every TrainData with your own class.
 ```
 public static void main(String[] args) throws Exception {
 
