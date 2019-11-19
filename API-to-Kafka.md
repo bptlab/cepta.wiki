@@ -160,7 +160,7 @@ public class WeatherAPI {
     // make an Open Weather API Call for a specific City
     public static WeatherData makeCityApiCall(String city) throws APIException {
         // declaring object of "OWM" class
-        OWM owm = new OWM("1f7e1c12a81f5e324869d671958bd985");
+        OWM owm = new OWM(*insert API key*);
 
         // getting current weather data for the "London" city
         CurrentWeather cwd = owm.currentWeatherByCityName(city);
@@ -177,7 +177,7 @@ public class WeatherAPI {
         String cleanCity = city.replace("\"" , "");
         System.out.println(cleanCity);
         // declaring object of "OWM" class
-        OWM owm = new OWM("1f7e1c12a81f5e324869d671958bd985");
+        OWM owm = new OWM(*insert API key here*);
 
         // getting current weather data for the "London" city
        try {
