@@ -32,7 +32,7 @@ You need the following additional maven dependencies in your pom.xml.
 ```
 Be sure to use a flink version over 1.4.1. and the shown connector version. 
 
-It is possible you need to remove the <scope>compile</scope> tag from some Flink dependencies because some classes can not be found.
+It is possible you need to remove the <scope>provided</scope> tag from some Flink dependencies because some classes can not be found.
 
 
 # Get Kafka topic as data source
