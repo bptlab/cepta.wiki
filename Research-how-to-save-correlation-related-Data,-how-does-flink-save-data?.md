@@ -1,82 +1,56 @@
 # Research how flink saves data
+
 - internal State
-	- (alles?) wird als key/value Pärchen indexiert.
-	- wird zB verwendet wenn Windows verschiedene Werte oder aggregate bilden, oder fancy schmancy Transformationen ausgeführt werden.
-	- falls checkpointing betrieben wird, wird der state persistiert.
-	- kann auf verschieden backends laufen:
+	- everything is saved as a key/ value pair
+	- used for keeping track of user defined variables, aggregates, flink's windows etc.
+	- if checkpointing is on, state is persisted
+	- can run on different backends:
 	
 	1. _MemoryStateBackend_
 
-		alles liegt im Java heap, 
-		by default auf 5MB limitiert, kann maximal so groß sein wie der
-		JobManager speicher hat.
-		=> wahrscheinlich ziemlich ungeeignet.
+		everything is in the java heap,
+		is thus by default 5MB, but can grow as big as the memory of the flink JobManager
 
 	2. _FsStateBackend_
 
-		das meiste liegt im FileSystem, Flink behält metadaten bereit.
-		hat dementsprechend viel mehr Speicher
-		=> wirkt etwas kompliziert, aber wäre evtl. möglich?
+		everything is situated in the FileSystem, flink keeps metadata ready to read from there
+		possible memory is much larger
 
 	3. _RocksDBStateBackend_
 
-		kann sehr viel state umfassen (== Menge des gesamten Speichers),
-		könnte aber uU auch langsamer werden dadurch. 
-		Auch mehr Berechnung für Kommunikation Flink <-> Backend, weil
-		object de-/serialation.
-		=> maybe
-
-# Decide if this method is useful for us
-
-State scheint mehr für internen Flink bums (Variablen, offene Fenster, aggregate) gedacht zu sein, nicht für Datenbanken,
-wenn wir diesen Approach wählen, müssten wir wahrscheinlich den größten Datebankkrams selber schreiben (import der ganzen Daten, SQL Anfragen).
-
-_Also eher nein_ 
-
-# Alternative
-
-DatasetAPI; ist eher für die Transformationen der Daten geeignet, nicht dafür sie ständig abrufen zu können.
-TableAPI funktioniert scheinbar nur auf Streams
-
-Am einfachsten erscheint es mir erstmal eine klassische relationale Datenbank zu nehmen und auf diese dann via _Asynchronous I/O for External Data Access_ zuzugreifen.
-
-In einer parallelen Funktion können durch asynchrone Datenbankzugriffe
-mehrere Anfragen und Antworten gleichzeitig getätigt werden -> mehr Durchsatz, weil weniger insgesamt gewartet werden muss auf Antworten.
-
-Eine geeignete Datenbank müsste demnach asynchrone Datenzugriffe unterstüzten. 
-
-## Flink's Async I/O API
-
-siehe https://ci.apache.org/projects/flink/flink-docs-stable/dev/stream/operators/asyncio.html#async-io-api
-
-__tl;dr:__
-Flink unterstützt by itself asynchrone Datenzugriffe. Man müsste nur ein paar funktionen schreiben welche dann dementsprechend mit dem Client interagieren, und dann das Ergebniss so durchreichen.
-
-Timeouts werden wohl unterstützt;
-Reihenfolger der Antworten kann wohl auch benutzt werden;
-Auch relativ Fault-tolerant
+		can keep alot of space (total available memory), is perhaps slightly slower due to having to communicate between flink and the database (object de-/serialization)
 
 
-## Welche Datenbanken?
+# Is this method useful for us?
+
+The state's purpose is mainly to store internal flink variables. I haven't found any approaches for storing complete databases inside of it. It could be possible if we do alot of precomputation on our data but that might be too much effort (so that we dont need to do complex SQL).
+
+For now, a good approach seems to be connecting from flink to a relational database that holds our data.
+
+# Alternatives
+DatasetAPI, apparently only works for streams of data, and is mainly used to do transformations on data. 
+Since our usecase would be having many queries on that data, this doesn't seem to be a good idea.
+
+Flink offers asynchronous I/O which we could use with a relational database: https://ci.apache.org/projects/flink/flink-docs-stable/dev/stream/operators/asyncio.html
+A parralel function could be used to make asynchronous queries to e. g.enrich our data. Due to it being asynchronous we wouldn't have to wait for the queries to finish, allowing us to have a much higher thoughput.
+
+A suitable database (client) would thus need to support asynchronous queries.
+
+## which databases could we use?
 
 ### RocksDB
 
--wird von Flink als ein StateBackend benutzt.
--Kann primär nur key-value Data speichern, ist als demnach evtl.
-nicht für die relationalen Daten die wir haben geeignet.
-- kein SQL
-- Java Support
+- is already used in flink's state backend.
+- is highly efficient at saving key/ value pairs, doesn't support relational data apparently
+- has java support
+- no SQL 
 
-Sollte sehr performant sein, wäre also eine Option, wenn wir unsere Daten
-demensprechend aufbereiten?
+This could become an option if we have 
 
 ### Postgres
 
-- Java Support als JDBC
-- OpenSource? 
-- 
-
-- Wir könnten aus Flink wohl auch in postgres reinschreiben:
-https://tech.signavio.com/2017/postgres-flink-sink 
-
-_welche anderen Datenbanken könnte man noch nutzen?_ 
+- OpenSource
+- lots of java support like JDBC
+- also has asynchronous clients like jasync (https://github.com/jasync-sql/jasync-sql)
+- vertx (https://vertx.io/docs/vertx-mysql-postgresql-client/java/) is a client that uses jasync, but needs a higher scala version than flink which could lead to problems
+- apparently its possible to write from flink to postgre: https://tech.signavio.com/2017/postgres-flink-sink 
