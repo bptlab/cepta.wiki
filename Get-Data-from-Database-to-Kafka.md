@@ -6,7 +6,7 @@ But if you want to continue using the data in Flink you can stop after the Seria
 To make it easier to understand we will use a simple example. The data we use is TrainData which has an id (int) and a name (string).
 
 # How to start the pipeline
-So if you want to see magic and already have all the classes do the following:
+So if you already have all the classes and just want to run it all, do the following:
 1. write and generate all the stuff you need following the novel I wrote above
 1. set up a database (fill it with test data or you won't be happy because you won't see magic)
 2. run a kafka server
@@ -89,8 +89,7 @@ We need a database with the database name (same as in DatabaseKonstants). The us
 To create a schema for your data you build a .avsc file named like your data. There you specify the namespace, attributes and so on. You do that in JSON format.
 ```
 {
-"namespace": 
-"connectors.consumer_producer",
+ "namespace": "connectors.consumer_producer",
  "type": "record",
  "name": "TrainData",
  "fields": [
@@ -99,12 +98,16 @@ To create a schema for your data you build a .avsc file named like your data. Th
     ]
 }
 ```
+See more to avro schemas at http://avro.apache.org/docs/1.8.1/spec.html#schema_record.
 ## Generate Java class
 With the  avro plugin you can generate a TrainData.java (or other data class ;-) ) file from a TrainData.avsc file.
+The code belongs to your pom.xml under the plugins-tag.
+
+generate with "mvn clean avro:schema"
+
+generated classes land in cepta -> src -> target -> generated-sources -> avro
 ```
-<!-- for Avro code generation
-generate with mvn clean avro:schema
-generated stuff lands in cepta -> src -> target -> generated-sources -> avro -->
+<!-- for Avro code generation -->
 <plugin>
 	<groupId>org.apache.avro</groupId>
 	<artifactId>avro-maven-plugin</artifactId>
@@ -126,11 +129,11 @@ generated stuff lands in cepta -> src -> target -> generated-sources -> avro -->
 
 ### Beware!!! 
 If you want to use your own consumer (as described further down):
-If you have attributes with the type String you have to replace "charsequence" in the data class with "String".
+If you have attributes with the type String you have to replace "charsequence" in the data class (TrainData.java) with "String".
 Don't do that if you want to continue with "Get Data from Kafka to Flink".
 
 # Producer
-To send data into the Kafka queue we need a producer. It can look like the following. _fetchNextData()_ and _connect()_ are functions you can implement by yourself. They connect to a database and fetch the next entry from a table you specify in the constant TABLE_NAME.
+To send data into the Kafka queue we need a producer. It can look like the following.
 
 _producer.flush()_ sends the currently stored data to Kafka.
 ```
@@ -193,6 +196,7 @@ public class TrainDataProducer {
     }
 }
 ```
+_connect()_ is a function you can implement by yourself. It connects to the database.
 ```
 private static void connect() {
     String url = DatabaseConstants.CONNECTOR + ":" 
@@ -209,6 +213,7 @@ private static void connect() {
     }
 }
 ```
+ _fetchNextData()_ is another method you can implement for yourself. It fetches the next entry from a table you specify in the constant TABLE_NAME from the database you connected to.
 ```
 private static TrainData fetchNextData() throws SQLException {
     String getNextEntry =
