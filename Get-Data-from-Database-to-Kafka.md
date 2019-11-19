@@ -236,7 +236,7 @@ private static TrainData fetchNextData() throws SQLException {
 ```
 ## Serializer
 Sadly it is not enough to just throw the data as it comes from the database directly to Kafka. Therefor we need a serializer that converst our data to a byte array.
-We use the avro format for that. That's why we need to reference the schema from our data class (row 10).
+We use the avro format for that. That's why we need to reference the schema from our data class (row 10: `Schema schema = TrainData.SCHEMA$;`).
 ```
 public class TrainDataSerializer implements Serializer<TrainData> {
     @Override
