@@ -141,7 +141,7 @@ To make this work, you need to first download the owm-library from [here](https:
 2. In intelliJ, go to File
 3. Project structure
 4. library
-5. +
+5. "+"
 6. java
 7. choose the wanted folder
 
