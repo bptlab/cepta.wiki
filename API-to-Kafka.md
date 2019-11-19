@@ -2,6 +2,8 @@
 We want to get periodical data from an external data source with an API and get that data into Kafka.
 
 For that we build a simple API to Kafka example which makes calls to the Openweathermap(OWM)-API and transfers them to Kafka.
+
+We created a research dump docs-file, too. You can find it [here](https://docs.google.com/document/d/1MzKw8gVj3KnToIdfZ-sylMKHzVAdzYdOPgZ1Vexk8b8/edit?usp=sharing).
 # Constants
 We used self-explanatory names in this example.
 ## Kafka
