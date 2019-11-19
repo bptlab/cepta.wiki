@@ -136,7 +136,7 @@ This class also gets a list of cities we want to get the weather of and with tha
 # WeatherAPI
 This class provides different methods for API calls. They all have in common that they first need to create an object of the OWM class with your OWM-API-key. After that, you can use one of the many methods OWM provides to get whatever data you need from them. 
 
-To make this work, you need to first download the owm-library from [here](https://jar-download.com/?search_box=owm)and then do the following:
+To make this work, you need to first download the owm-library from [here](https://jar-download.com/?search_box=owm) and then do the following:
 1. Move the folder into your project first
 2. In intelliJ, go to File
 3. Project structure
@@ -315,7 +315,7 @@ public class ConsumerRunner {
 
 # Deserializer
 
-But Kafka is stupid and can not send our data in the right format, but only byte array. That's why we need a deserializer to convert it back to WeatherData.
+But Kafka can not send our data in the right format, but only byte array. That's why we need a deserializer to convert it back to WeatherData.
 
 ```
 public class WeatherDataDeserializer implements Deserializer<WeatherData> {
