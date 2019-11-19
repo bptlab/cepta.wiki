@@ -5,6 +5,16 @@ But if you want to continue using the data in Flink you can stop after the Seria
 
 To make it easier to understand we will use a simple example. The data we use is TrainData which has an id (int) and a name (string).
 
+# How to start the pipeline
+So if you want to see magic and already have all the classes do the following:
+1. write and generate all the stuff you need following the novel I wrote above
+1. set up a database (fill it with test data or you won't be happy because you won't see magic)
+2. run a kafka server
+3. set all constants for the database and Kafka to what you need
+4. write main methods that run the consumer and the producer (they need to run parallel). This means you need a method that calls _runProducer()_ and one that calls _runConsumer()_ you can run.
+5. Run those methods and be in awe!
+
+
 # Dependencies
 You need the following maven dependencies in your pom.xml
 ```
@@ -347,11 +357,4 @@ public class TrainDataDeserializer implements Deserializer<TrainData> {
 }
 ```
 
-# See the Magic
-So if you want to see magic do the following:
-1. write and generate all the stuff you need following the novel I wrote above
-1. set up a database (fill it with test data or you won't be happy because you won't see magic)
-2. run a kafka server
-3. set all constants for the database and Kafka to what you need
-4. write main methods that run the consumer and the producer (they need to run parallel). This means you need a method that calls _runProducer()_ and one that calls _runConsumer()_ you can run.
-5. Run those methods and be in awe!
+
