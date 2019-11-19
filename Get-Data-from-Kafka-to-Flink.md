@@ -60,3 +60,4 @@ public static void main(String[] args) throws Exception {
 	env.execute("Flink Streaming Java API Skeleton");
 }
 ```
+For more information on the configs of the consumer see https://kafka.apache.org/10/javadoc/org/apache/kafka/clients/consumer/ConsumerConfig.html
