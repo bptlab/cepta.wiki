@@ -72,8 +72,7 @@ generated stuff lands in cepta -> src -> target -> generated-sources -> avro -->
 ```
 
 **Beware!!!**
-
-If you have attributes with the type String you have to replace "charsequence" in the data class with "String".
+If you want to use your own consumer (as described further down): If you have attributes with the type String you have to replace "charsequence" in the data class (WeatherData.java) with "String". Don't do that if you want to continue with "Get Data from Kafka to Flink".
 
 # Producer
 In order to get data into kafka we need a producer(WeatherDataProducer.java). This is a generic one, that does the job by first creating a producer and then, surprise, running it.
