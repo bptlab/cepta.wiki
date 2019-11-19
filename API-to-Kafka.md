@@ -43,7 +43,7 @@ To create a schema for your data you build a .avsc file named like your data. Th
     ]
 }
 ```
-Find out more about avro schemas [here](http://avro.apache.org/docs/1.8.1/spec.html#schema_record.).
+Find out more about avro schemas [here](http://avro.apache.org/docs/1.8.1/spec.html#schema_record).
 ## Generate Java-Class
 
 With the avro plugin you can generate a WeatherData.java (or other data class ;-) ) file from a WeatherData.avsc file.
