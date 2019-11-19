@@ -62,7 +62,7 @@ __For starters we decided to use this database because we already have some expe
 I've written a small example in https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/flinkWithJasync.java
 
 To use, setup a small database in postgre. 
-For the import, use _\i <path_to_file>/imdb_database_dump.sql_
+For the import, go into the psql-shell and use _\i <path_to_file>/imdb_database_dump.sql_
 you can check wether the import was correct if you can change to it with _\c dbs1_imdb_.
 Using _\d_ should then show you the table.
 _\conninfo_ will show you where your database can be queried.
