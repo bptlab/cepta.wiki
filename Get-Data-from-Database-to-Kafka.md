@@ -98,7 +98,7 @@ To create a schema for your data you build a .avsc file named like your data. Th
     ]
 }
 ```
-See more to avro schemas at http://avro.apache.org/docs/1.8.1/spec.html#schema_record.
+See more to avro schemas at http://avro.apache.org/docs/1.8.1/spec.html#schema_record
 ## Generate Java class
 With the  avro plugin you can generate a TrainData.java (or other data class ;-) ) file from a TrainData.avsc file.
 The code belongs to your pom.xml under the plugins-tag.
