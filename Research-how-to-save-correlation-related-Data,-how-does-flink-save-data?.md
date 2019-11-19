@@ -20,6 +20,9 @@
 
 		can keep alot of space (total available memory), is perhaps slightly slower due to having to communicate between flink and the database (object de-/serialization)
 
+Sources: 
+https://ci.apache.org/projects/flink/flink-docs-stable/ops/state/state_backends.html
+https://ci.apache.org/projects/flink/flink-docs-release-1.9/dev/stream/state/index.html
 
 # Is this method useful for us?
 
@@ -45,12 +48,27 @@ A suitable database (client) would thus need to support asynchronous queries.
 - has java support
 - no SQL 
 
-This could become an option if we have 
 
 ### Postgres
 
 - OpenSource
 - lots of java support like JDBC
 - also has asynchronous clients like jasync (https://github.com/jasync-sql/jasync-sql)
-- vertx (https://vertx.io/docs/vertx-mysql-postgresql-client/java/) is a client that uses jasync, but needs a higher scala version than flink which could lead to problems
+- vertx (https://vertx.io/docs/vertx-mysql-postgresql-client/java/) is a client that uses jasync, but needs a higher scala version than flink which could lead to problem
 - apparently its possible to write from flink to postgre: https://tech.signavio.com/2017/postgres-flink-sink 
+
+__For starters we decided to use this database because we already have some experience with it, aswell as it being very reliable supposedly__
+
+I've written a small example in https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/flinkWithJasync.java
+
+To use, setup a small database in postgre. 
+For the import, use _\i <path_to_file>/imdb_database_dump.sql_
+you can check wether the import was correct if you can change to it with _\c dbs1_imdb_.
+Using _\d_ should then show you the table.
+_\conninfo_ will show you where your database can be queried.
+
+Change the TextInputPath Path in the main method and the actorNamesStream and adjust the connection configuration in the MapActorsToAppearances.
+
+Starting the Programm should then correlate the actors to how many times they appeared in the database.
+
+
