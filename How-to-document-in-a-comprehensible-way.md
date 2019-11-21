@@ -14,7 +14,7 @@ The goal of this page is to get a team-wide understanding of what might be impor
 - try to avoid block text and Prosa
 - pictures, figures or other visualizations might tell more than words and in a more precise manor
 
-# Choose a descriptive headlines
+# Choose a descriptive headline
 - it describes the content in a summarizing way.
 - uses keywords which correlate with the topic you would look for this content
 - e.g. guides should contain "guide" or "how to"
