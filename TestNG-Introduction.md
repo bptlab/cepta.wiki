@@ -46,3 +46,28 @@ Assert.assertTrue(CollectionUtils.isEqualCollection(expectedCollection, testOutp
 _CollectionUtils.isEqualCollection()_ considers the elements and their cardinality in the collections.
 
 # Conventions
+## What to test
+### Don't test:
+- Flink Api
+- Kafka
+- the Database
+- JDBC (the database connector)
+
+But make sure it works nonetheless. For example by testing it manually.
+
+You will probably notice when some of this does not work.
+
+### Do test:
+- your own methods implementent in Flink/Java
+- Patterns, Filter, ...you wrote/configured yourself
+
+## Components
+Put tests in classes depending on what they test (e.g. PatternTests). The class should consist of a noun followed by "Tests".
+
+Test methods should be named "test" followed by what it tests. E.g. "testRisingSeaLevels".
+
+You can and should group tests logically together, so that one can choose by group which functionality should be tested. Name the groups so that it is easy to determine what component is tested by the tests in this group.
+
+If a specific setUp method is needed for a group include it in that. If it is a set up for the whole class, put it in the group "setUp-global".
+
+
