@@ -10,7 +10,8 @@ The goal of this page is to get a team-wide understanding of what might be impor
 - ....an explanation of configuration
 - ....after this read you should be able to do....
 - include what knowledge might be necessary to comprehend the content, add links for that lead to the required knowledge source
-- keep the documentation as short as possible but as detailed as needed
+- keep the documentation** as short as possible** but **as detailed as needed**
+- try to avoid block text and Prosa
 - pictures, figures or other visualizations might tell more than words and in a more precise manor
 
 # Choose a descriptive headlines
