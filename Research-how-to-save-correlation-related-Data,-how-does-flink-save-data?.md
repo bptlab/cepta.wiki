@@ -61,14 +61,29 @@ __For starters we decided to use this database because we already have some expe
 
 I've written a small example in https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/flinkWithJasync.java
 
-To use, setup a small database in postgre. 
-For the import, go into the psql-shell and use _\i <path_to_file>/imdb_database_dump.sql_
-you can check wether the import was correct if you can change to it with _\c dbs1_imdb_.
-Using _\d_ should then show you the table.
-_\conninfo_ will show you where your database can be queried.
+The following dependency must be in your pom.xml for this type of connector:
 
-Change the TextInputPath Path in the main method and the actorNamesStream and adjust the connection configuration in the MapActorsToAppearances.
+```
+<dependency>
+	<groupId>com.github.jasync-sql</groupId>
+	<artifactId>jasync-postgresql</artifactId>
+	<version>1.0.11</version>
+</dependency>
+```
+
+Also be sure you have an example database you can work with:
+
+I've put a small dataset into the git repository.
+For the import, go into the psql-shell and use 
+`\i <path_to_file>/imdb_database_dump.sql`
+you can check wether the import was correct if you can change to it with `\c dbs1_imdb`.
+Using `\d` should then show you the table.
+`\conninfo` will show you where your database can be queried.
+
+Change the TextInputPath Path in the main method and the actorNamesStream to you own paths and adjust the connection configuration in the MapActorsToAppearances according to the \conninfo and user&password of your postgres role.
 
 Starting the Programm should then correlate the actors to how many times they appeared in the database.
+
+__Since the Program worked fairly well, I suggest sticking to postgre for now for our database.__
 
 
