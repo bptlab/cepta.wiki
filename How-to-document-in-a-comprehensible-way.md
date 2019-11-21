@@ -1,9 +1,9 @@
-#Preamble
+# Preamble
 The goal of this page is to get a team-wide understanding of what might be important for writing comprehensible  documents for others, including non team-members. Take the following with a grain of salt and try to put yourself into the shoes of a unknowing reader of the document you are writing.
 
 ![](https://libapps.s3.amazonaws.com/accounts/125446/images/55c8bcff18b94.png)
 
-#Summarize in the preamble what this page is about
+# Summarize in the preamble what this page is about
 - include what the goal of this page is
 - state the context of this page
 - ....just a broad overview
@@ -13,13 +13,13 @@ The goal of this page is to get a team-wide understanding of what might be impor
 - keep the documentation as short as possible but as detailed as needed
 - pictures, figures or other visualizations might tell more than words and in a more precise manor
 
-#Choose a descriptive headlines
+# Choose a descriptive headlines
 - it describes the content in a summarizing way.
 - uses keywords which correlate with the topic you would look for this content
 - e.g. guides should contain "guide" or "how to"
 - further details about a topic or explanation "Details" and "Explanation" when applicable 
 
-#Start with the most important or frequently used part
+# Start with the most important or frequently used part
 - Guides usually state first what it will help you to accomplish then the required context and steps
 
 ## Use subheadings to structure your wiki page
