@@ -83,7 +83,7 @@ Also be sure you have an example database you can work with:
 
 I've put a small dataset into the git repository. IN WHICH FORM AND WHERE?
 
-#### For the import:
+#### For importing TABEL? AND DATA?:
 1. Open psql-shell
 2. use `\i <path_to_file>/imdb_database_dump.sql`
 #### For check if import was correct
