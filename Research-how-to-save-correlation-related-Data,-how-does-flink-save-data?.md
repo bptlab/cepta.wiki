@@ -57,9 +57,17 @@ A suitable database (client) would thus need to support asynchronous queries.
 - vertx (https://vertx.io/docs/vertx-mysql-postgresql-client/java/) is a client that uses jasync, but needs a higher scala version than flink which could lead to problem
 - apparently its possible to write from flink to postgre: https://tech.signavio.com/2017/postgres-flink-sink 
 
-__For starters we decided to use this database because we already have some experience with it, aswell as it being very reliable supposedly__
+## We decided to use Postgres to correlate Data within Flink
+ 
+__Because we already have some experience with it and it is supposed to be very reliable__
 
-I've written a small example in https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/flinkWithJasync.java
+A small example how it could be implemented can be found here:
+
+https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/flinkWithJasync.java
+
+In the example the actors OF TABLE X will be correlated WITH TABLE Y to get the information about how many times they appeared in TABLE Y.
+
+### How to use the example
 
 The following dependency must be in your pom.xml for this type of connector:
 
@@ -73,16 +81,25 @@ The following dependency must be in your pom.xml for this type of connector:
 
 Also be sure you have an example database you can work with:
 
-I've put a small dataset into the git repository.
-For the import, go into the psql-shell and use 
-`\i <path_to_file>/imdb_database_dump.sql`
-you can check wether the import was correct if you can change to it with `\c dbs1_imdb`.
-Using `\d` should then show you the table.
-`\conninfo` will show you where your database can be queried.
+I've put a small dataset into the git repository. IN WHICH FORM AND WHERE?
 
-Change the TextInputPath Path in the main method and the actorNamesStream to you own paths and adjust the connection configuration in the MapActorsToAppearances according to the \conninfo and user&password of your postgres role.
+#### For the import:
+1. Open psql-shell
+2. use `\i <path_to_file>/imdb_database_dump.sql`
+#### For check if import was correct
+1. Open psql-shell
+2. use `\c dbs1_imdb` to change to the dbs1_imdb database you created with the command above
 
-Starting the Programm should then correlate the actors to how many times they appeared in the database.
+- use `\d` to show the table
+- use `\conninfo` to show where your database can be queried
+
+#### Necessary changes to INSERT JAVA CLASS NAME OR FILE
+
+1. Change the `TextInputPath` Path in the main method
+2. Change the `actorNamesStream` to you own paths
+3. Adjust the connection configuration in the `MapActorsToAppearances` according to the `\conninfo` and `user&password` of your postgres role(user).
+
+Starting the Programm HOW EXACTLY WHICH FILE OR COMMAND should then correlate the actors to how many times they appeared in the database.
 
 __Since the Program worked fairly well, I suggest sticking to postgre for now for our database.__
 
