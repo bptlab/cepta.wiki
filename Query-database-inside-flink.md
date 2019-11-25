@@ -32,10 +32,10 @@ Each actor played in 0 or more movies. In this example we will correlate the act
 
 ## Data setup
 
-If you want to experiment yourself or just execute the program, import the data by doing the following:
+If you want to experiment yourself or just execute the program, import the data which nside a .sql file, which is basically an exported database we can import by doing the following:
 
-1. download the sample dataset from [here]https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/imdb_database_dump.sql)
-2.open psql-shell
+1. download the sample dataset from [here](https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/imdb_database_dump.sql)
+2. open psql-shell
 3. use `\i <path_to_file>/imdb_database_dump.sql` to create a database with filled tables.
 
 If you want to verify the import you may:
@@ -112,7 +112,12 @@ public void open(org.apache.flink.configuration.Configuration parameters) throws
     }
 ```
 
-The builder configuration also offers many other settings.
+#### Necessary changes
+
+1. Adjust your connection url
+2. Adjust the connection configuration in the `MapActorsToAppearances` according to the `\conninfo` and `user&password` of your postgres role(user).
+
+The builder configuration also offers many other settings. See the [jasync wiki page](https://github.com/jasync-sql/jasync-sql/wiki/Configuring-and-Managing-Connections) for more options.
 
 ### mapping incoming events
 
@@ -156,8 +161,6 @@ Flink will call the `asyncInvoke(Type INC, final CompletableFuture OUT)` functio
         });
     }
 ```
-
-**Be sure to adjust your connection url and user & password to your case! Use `\conninfo` inside the psql shell to find out where your database is situated at!**
 
 `CompletableFuture.supplyAsync()` starts a new `Supplier` asynchronally whose `get()` method will try to return the query result. 
 
