@@ -45,12 +45,13 @@ Now, we will have a look at different alternatives to Flinks state.
 
 ## TableAPI 
 
-Flink offers a [TableAPI](https://ci.apache.org/projects/flink/flink-docs-stable/dev/table/tableApi.html).
+Flink offers a [TableAPI](https://ci.apache.org/projects/flink/flink-docs-stable/dev/table/tableApi.html). This allows doing transformations on streams in a SQL-like way. 
+It doesn't appear to be made for doing queries like we need them however, as the TableAPI [is just an API built ontop](https://ci.apache.org/projects/flink/flink-docs-release-1.9/concepts/programming-model.html) of the already existing DataSet and DataStream APIs.
 
 ## Asynchronous I/O
 
 Flink offers asynchronous I/O which we could use with a relational database: https://ci.apache.org/projects/flink/flink-docs-stable/dev/stream/operators/asyncio.html
-A parralel function could be used to make asynchronous queries to e. g.enrich our data. Due to it being asynchronous we wouldn't have to wait for the queries to finish, allowing us to have a much higher thoughput.
+A function could be used to make asynchronous queries to e. g.enrich our data. Due to it being asynchronous we wouldn't have to wait for the queries to finish, allowing us to have a much higher throughput.
 
 A suitable database (client) would thus need to support asynchronous queries.
 
@@ -72,9 +73,9 @@ A suitable database (client) would thus need to support asynchronous queries.
 - vertx (https://vertx.io/docs/vertx-mysql-postgresql-client/java/) is a client that uses jasync, but needs a higher scala version than flink which could lead to problem
 - apparently its possible to write from flink to postgre: https://tech.signavio.com/2017/postgres-flink-sink 
 
-## We decided to use Postgres to correlate Data within Flink
- 
-__Because we already have some experience with it and it is supposed to be very reliable__
+# Conclusion
+
+Using Flink's internal state would be possible but would take alot of time to implement. A better approach appears to be using a database that we query asynchronally. An example on how to do the latter can be found [on the wiki page 'query database inside flink'](https://github.com/bptlab/cepta/wiki/Query-database-inside-flink).
 
 A small example how it could be implemented can be found here:
 
