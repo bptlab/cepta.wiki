@@ -29,9 +29,7 @@ as big as the flink JobManagers memory
 
 	Uses a RocksDB Database to keep all key/value pairs. Can keep alot of space (total available memory), is perhaps slightly slower due to having to communicate between flink and the database (object de-/serialization)
 
-If you want some further reading, you may check out my sources: 
-https://ci.apache.org/projects/flink/flink-docs-stable/ops/state/state_backends.html
-https://ci.apache.org/projects/flink/flink-docs-release-1.9/dev/stream/state/index.html
+If you want some further reading, check out [flinks docs on state backends](https://ci.apache.org/projects/flink/flink-docs-stable/ops/state/state_backends.html) and [on states](https://ci.apache.org/projects/flink/flink-docs-release-1.9/dev/stream/state/index.html).
 
 # Is this method useful for us?
 
