@@ -164,7 +164,8 @@ Flink will call the `asyncInvoke(Type INC, final CompletableFuture OUT)` functio
 
 `CompletableFuture.supplyAsync()` starts a new `Supplier` asynchronally whose `get()` method will try to return the query result. 
 
-In jasync, a QueryResult contains a collection of rows (arrays). Each row can be retrieved by calling `.get(integer index)`, in our example we just retrieve the first row (0) since we only have one result row.
+In jasync, a QueryResult contains a collection of rows (arrays). Each row can be retrieved by calling `.getRows(integer index)`, in our example we just retrieve the first row (0) since we only have one result row.
+
 In each row, we can call `.getTYPE(integer index)` to get our cell back.
 The type here needs to specify what kind of data jasync needs to read, see [their documentation](https://github.com/jasync-sql/jasync-sql/blob/master/db-async-common/src/main/java/com/github/jasync/sql/db/RowData.kt) for the types you can read.
 
