@@ -1,9 +1,20 @@
 # Introduction
 This is following the entry "Get Data from Database to Kafka".
 
+With the following instructions you will be able to receive data from a Kafka topic in Flink, so you can print it to the console.
+
 We use the same example and constants.
 
 You should already have the trainData.avsc, TrainDataProducer.java (and a way to run its _runProducer()_ method), TrainDataSerializer and TrainData.java files.
+
+# How to run everything
+If you have all the files, kafka topics, databases, tables and entries from "Get Data from Database to Kafka" and this page, you have to perform the following steps to see the sent events from the producer in your console:
+1. set all constants to your specific configs
+1. start kafka and zookeeper 
+1. start your consumer
+1. start your producer
+1. see your sent data in your console :-)
+
 
 # Dependencies
 You need the following additional maven dependencies in your pom.xml.
