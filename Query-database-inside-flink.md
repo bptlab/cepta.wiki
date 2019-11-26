@@ -86,7 +86,7 @@ Add the following variable to your function:
 //this must be set to transient, as flink will otherwise try to serialize it which it is not
 private transient ConnectionPool<PostgreSQLConnection> connection;
 ```
-This will allow us to have a shared ConnectionPool execution node.
+This will allow us to have a shared ConnectionPool.
 _Be aware this creates a ConnectionPool on each execution node, so you will have parrallism-many!_
 
 Now we create the connectionPool:
