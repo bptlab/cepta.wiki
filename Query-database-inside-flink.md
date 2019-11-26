@@ -136,7 +136,7 @@ Flink will call the `asyncInvoke(Type INC, final CompletableFuture OUT)` functio
         final CompletableFuture<QueryResult> future = connection.sendPreparedStatement(
                 "SELECT count(id) FROM movie INNER JOIN actor ON actor.movie_id = movie.mid WHERE actor.name LIKE '" + cleanedKey + "';");
 
-/*
+        /*
         We create a new CompletableFuture which will be automatically and asynchronly done with the value
         from the given supplier.
          */
@@ -163,6 +163,9 @@ Flink will call the `asyncInvoke(Type INC, final CompletableFuture OUT)` functio
 ```
 
 `CompletableFuture.supplyAsync()` starts a new `Supplier` asynchronally whose `get()` method will try to return the query result. 
+
+In jasync, a QueryResult contains a collection of rows (arrays). Each row can be retrieved by calling `.get(integer index)`, in our example we just retrieve the first row (0) since we only have one result row.
+In each row, we can call `.getTYPE(integer index)` to get our cell back. The type here needs to specify what kind of data jasync needs to read.
 
 When the result is returned, this CompletableFuture stage will finish, which is when `.thenAccept()` will start.
 
