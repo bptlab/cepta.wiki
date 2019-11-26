@@ -28,7 +28,7 @@ Table "public.movie"
  year   | integer                |           |          | 
 ```
 
-Each actor played in 0 or more movies. In this example we will correlate the actor.movie_id to the movie.mid and count how many times each actor appeared in the movie table. The actor names will be read from [this file](https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/all_actors.txt) for convenience, but we may also just read them from another query or incoming stream.
+Each actor played in 1 or more movies. In this example we will correlate the actor.movie_id to the movie.mid and count how many times each actor appeared in the movie table. The actor names will be read from [this file](https://github.com/bptlab/cepta/blob/21-db-for-flink/src/main/java/org/bptlab/dbForFlink/all_actors.txt) for convenience, but we may also just read them from another query or incoming stream.
 
 ## Data setup
 
