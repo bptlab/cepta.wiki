@@ -217,4 +217,6 @@ Running the example in your favourite IDE will produce a similar result:
 3> (De Keuchel, Dominique,1)
 ```
 
+### Attention
+You may need to set your capacity to 1 (or any number that suits your system). The capacity is the maximum number of asynchronous request. Two of our test systems handled 5 well, one system handled only one. 
 
