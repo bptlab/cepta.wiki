@@ -206,6 +206,8 @@ public class flinkWithJasync {
 **You will need to adjust the paths in `format` and `actorNamesStream`.**
 
 Now we can create a new DataStream that will be created from an existing stream (our actorNames), our map function, the timeout length, its unit. The last parameter is for the amount of concurrent executions we want, in our case 5.
+### Attention
+You may need to set your capacity to 1 (or any number that suits your system). The capacity is the maximum number of asynchronous request. Two of our test systems handled 5 well, one system handled only one. 
 
 **Be sure you have enough connections in a pool to run the concurrent executions!**
 
@@ -217,6 +219,5 @@ Running the example in your favourite IDE will produce a similar result:
 3> (De Keuchel, Dominique,1)
 ```
 
-### Attention
-You may need to set your capacity to 1 (or any number that suits your system). The capacity is the maximum number of asynchronous request. Two of our test systems handled 5 well, one system handled only one. 
+
 
