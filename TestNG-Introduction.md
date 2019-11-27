@@ -1,8 +1,11 @@
 # Introduction
-In the following we want to give a short overview over how we want to use TestNG in this project.
+In the following we want to give a short overview on how we want to use TestNG in this project.
 A first look on how TestNG works is given in the wiki page "TestNG Framework". Please make sure you understand the concepts shown there.
 
 # How to test on DataStreams
+
+## Attention
+Don't forget to add your test class to the tested classes in your testng.xml
 
 ## Set up Environment
 To test operations on data streams we need an ExecutionEnvironment that is accessible in every test. We will put that in a _testSetUp()_ method.
@@ -44,6 +47,7 @@ To compare your test output with the expected result just put the expected eleme
 Assert.assertTrue(CollectionUtils.isEqualCollection(expectedCollection, testOutputList));
 ```
 _CollectionUtils.isEqualCollection()_ considers the elements and their cardinality in the collections.
+
 
 # Conventions
 ## What to test
