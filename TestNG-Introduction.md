@@ -5,7 +5,7 @@ A first look on how TestNG works is given in the wiki page "TestNG Framework". P
 # How to test on DataStreams
 
 ## Attention
-Don't forget to add your test class to the tested classes in your testng.xml
+Don't forget to add your test classes to the classes tag in your testng.xml so they are run when you call `mvn test`.
 
 ## Set up Environment
 To test operations on data streams we need an ExecutionEnvironment that is accessible in every test. We will put that in a _testSetUp()_ method.
