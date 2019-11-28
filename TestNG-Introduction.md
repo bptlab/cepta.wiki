@@ -44,7 +44,7 @@ See more details and other methods like _fromElements()_ or _fromCollection()_ a
 
 ## Let your test use the DataProvider
 
-With your Dataprovider ready to go, you need to connect your test with your DataProvider. 
+With your DataProvider ready to go, you need to connect your test with your DataProvider. 
 
 ```
 public class DetectAgentTests {
