@@ -11,7 +11,7 @@ Don't forget to add your test classes to the classes tag in your testng.xml so t
 ## Set up Environment / Mock Data
 To test operations on data streams we need some data we can test with. TestNG comes with the feature of DataProviders, which can be used to test methods with different data sets.
 
-As always in flink we need an ExecutionEnvironment to create our DataStreams. After this we can set up multiple different data sets, which will be all passed to our test. The tests runs with each data set. So when we specify three data sets our test will run three times. 
+As always in flink we need an ExecutionEnvironment to create our DataStreams. After this we can set up multiple different data sets, which will be all passed to our test. The test runs with each data set. So when we specify three data sets our test will run three times. 
 
 ```
 
