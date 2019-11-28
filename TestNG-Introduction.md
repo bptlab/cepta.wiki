@@ -103,6 +103,25 @@ Test methods should be named "test" followed by what it tests. E.g. "testStormFi
 
 You can and should group tests logically together, so that one can choose by group which functionality should be tested. Name the groups so that it is easy to determine what component is tested by the tests in this group.
 
+An example how to group test would be like this: 
+
+```
+@Test(groups = {"include-test-wind"})
+  public void testStormFilter() {
+  }
+```
+
+You can combine these parameters with others like the DataProvider. 
+
+```
+@Test(
+      groups = {"include-test-wind"},
+      dataProvider = "data-provider",
+      dataProviderClass = DataProviderWindSpeedDataStream.class)
+  public void testStormFilter(DataStream<Integer> windspeed) throws IOException {
+  }
+```
+
 If a specific setUp method is needed for a group include it in that. If it is a set up for the whole class, put it in the group "setUp-global".
 
 When creating a DataProvider for your test, the DataProvider class should start with "DataProvider" followed by what exact data this DataProvider is providing. E.g. "DataProviderSingleRisingDataStream"
