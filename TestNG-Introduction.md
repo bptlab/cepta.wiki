@@ -7,18 +7,30 @@ A first look on how TestNG works is given in the wiki page "TestNG Framework". P
 ## Attention
 Don't forget to add your test classes to the classes tag in your testng.xml so they are run when you call `mvn test`.
 
-## Set up Environment
-To test operations on data streams we need an ExecutionEnvironment that is accessible in every test. We will put that in a _testSetUp()_ method.
-```
-@BeforeClass(groups = "setUp-global")
-public void testSetUp() {
-  env = StreamExecutionEnvironment.createLocalEnvironment();
 
-  // set Parallelism to 1 so make sure the test data is transfered in the right order
-  env.setParallelism(1);
+## Set up Environment / Mock Data
+To test operations on data streams we need some Data we can test with. TestNG comes with the feature of DataProviders, which can be used to test methods with different data sets.
+
+As always in flink we need an ExecutionEnvironment, to create our DataStreams. After this we can set up multiple different data sets, which will be all passed to our method, that uses this DataProvider. 
+```
+public class DataProviderWindSpeedDataStream {
+  @DataProvider(name = "data-provider")
+  public static Object[][] dataProviderMethod()
+  {
+    StreamExecutionEnvironment env;
+    env = StreamExecutionEnvironment.createLocalEnvironment();
+    // set Parallelism to 1 so make sure the test data is transfered in the right order
+    env.setParallelism(1);
+    DataStream<Integer> windspeed1 = env.fromElements(5,4,4);
+    DataStream<Integer> windspeed2 = env.fromElements( 1,2,3,4,5,4,3,2,1);
+    DataStream<Integer> windspeed3 = env.fromElements( 1, 4,4,5,1);
+    return new Object[][] { { windspeed1 }, { windspeed2 }, {windspeed3} };
+  }
 }
 ```
 The Parallelism has to be set to 1, because you can not be sure about the order of the streamed elements otherwise.
+
+Note that DataProviders always return Object[][] - for more information see: https://howtodoinjava.com/testng/testng-dataprovider/
 
 ## Create DataStream
 To create a data stream with elements of a given _Type_ you can use the following method.
@@ -27,15 +39,31 @@ DataStream<Type> stream = env.fromElements(el1, el2, el3,...);
 ```
 See more details and other methods like _fromElements()_ or _fromCollection()_ at https://ci.apache.org/projects/flink/flink-docs-stable/api/java/org/apache/flink/streaming/api/environment/StreamExecutionEnvironment.html#fromElements-OUT...-
 
+## Let your test use the DataProvider
+
+With your Dataprovider ready to go, you need to connect your test with your specific DataProvider. 
+
+```
+public class DetectAgentTests {
+  // tests our custom filter agent, which filters all integers larger than 3
+  @Test(dataProvider = "data-provider", dataProviderClass = DataProviderWindSpeedDataStream.class)
+  public void testStormFilter(DataStream<Integer> windspeed) throws IOException {
+  [...]
+}
+```
+
+After the @Test annotation, you specify the name of the provider and the DataProvider class. 
+You can now give your test a parameter, which represents the data the DataProvider sends. 
+
 ## Operate on the stream
 Now you can operate away on the DataStream with whatever you want to test. If you want you can store it in an extra stream. Otherwise continue with the next step and use the resulting stream of your operations.
 
 ## Get data from stream to collection
 To test wether our Stream has what we want, its elements will be collected. This happens through putting everything in an Iterator so we can iterate over the elements later and put them into an _ArrayList_ (or other _Collection_).
 ```
-ArrayList testOutputList = new ArrayList<>();
+ArrayList<Integer> testOutputList = new ArrayList<>();
 
-Iterator<String> testOutputIterator = DataStreamUtils.collect(ClassOfOperation.operation(stream)); 
+Iterator<Integer> testOutputIterator = DataStreamUtils.collect(StreamingJob.stormFilter(windspeed));
 
 while (testOutputIterator.hasNext()) {
   testOutputList.add(testOutputIterator.next());
