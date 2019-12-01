@@ -11,7 +11,7 @@ Don't forget to add your test classes to the classes tag in your testng.xml so t
 ## Set up Environment / Mock Data
 To test operations on data streams we need some data we can test with. TestNG comes with the feature of DataProviders, which can be used to test methods with different data sets.
 
-As always in flink we need an ExecutionEnvironment to create our DataStreams. After this we can set up multiple different data sets, which will be all passed to our test. The test runs with each data set. So when we specify three data sets our test will run three times. 
+As always in flink we need an ExecutionEnvironment to create our DataStreams. After this, we can set up multiple different data sets, which will be all passed to our test separately. The test runs with each data set alone. So when we specify three data sets our test will run three times. 
 
 ```
 
@@ -31,7 +31,7 @@ public class DataProviderWindSpeedDataStream {
 }
 
 ```
-The Parallelism has to be set to 1 because you can not be sure about the order of the streamed elements otherwise.
+Parallelism has to be set to 1 because you can not be sure about the order of the streamed elements otherwise.
 With parallelism set to 1, you can be sure your events will get to your function in the order you declared your data stream. If parallelism is larger than one, the events are distributed at a non-deterministic order and you can't be sure which event will occur first. 
 
 Note that DataProviders always return Object[][] - for more information see: https://howtodoinjava.com/testng/testng-dataprovider/
@@ -60,10 +60,10 @@ After the @Test annotation, you specify the name of the provider and the DataPro
 You can now give your test a parameter, which represents the data the DataProvider sends. 
 
 ## Operate on the stream
-Now you can operate away on the DataStream with whatever you want to test. If you want you can store it in an extra stream. Otherwise continue with the next step and use the resulting stream of your operations.
+Now you can operate away on the DataStream with whatever you want to test. If you want you can store it in an extra stream. Otherwise, continue with the next step and use the resulting stream of your operations.
 
 ## Get data from stream to collection
-To test wether our Stream has what we want, its elements will be collected. This happens through putting everything in an Iterator so we can iterate over the elements later and put them into an _ArrayList_ (or other _Collection_).
+To test whether our Stream has what we want, its elements will be collected. This happens through putting everything in an Iterator so we can iterate over the elements later and put them into an _ArrayList_ (or other _Collection_).
 ```
 ArrayList<Integer> testOutputList = new ArrayList<>();
 
@@ -94,7 +94,7 @@ But make sure it works nonetheless. For example by testing it manually.
 You will probably notice when some of this does not work.
 
 ### Do test:
-- your own methods implementent in Flink/Java
+- your own methods implemented in Flink/Java
 - Patterns, Filter, ...you wrote/configured yourself
 
 ## Components
@@ -102,7 +102,7 @@ Put tests in classes depending on what they test (e.g. DetectAgentTests). The cl
 
 Test methods should be named "test" followed by what it tests. E.g. "testStormFilter".
 
-You can and should group tests logically together, so that one can choose by group which functionality should be tested. Name the groups so that it is easy to determine what component is tested by the tests in this group.
+You can and should group tests logically together so that one can choose by group which functionality should be tested. Name the groups so that it is easy to determine what component is tested by the tests in this group.
 
 An example how to group test would be like this: 
 
@@ -127,5 +127,5 @@ If a specific setUp method is needed for a group include it in that. If it is a 
 
 When creating a DataProvider for your test, the DataProvider class should start with "DataProvider" followed by what exact data this DataProvider is providing. E.g. "DataProviderSingleRisingDataStream"
 
-Also consider using existing DataProvider, when they exists to reduce duplicate code. 
+Also consider using existing DataProvider, when they exist to reduce duplicate code. 
 
