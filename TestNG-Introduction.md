@@ -13,6 +13,8 @@ To test operations on data streams we need some data we can test with. TestNG co
 
 As always in flink we need an ExecutionEnvironment to create our DataStreams. After this, we can set up multiple different data sets, which will be all passed to our test separately. The test runs with each data set alone. So when we specify three data sets our test will run three times. 
 
+In our case a dataset is one DataStream.
+
 ```
 
 public class DataProviderWindSpeedDataStream {
