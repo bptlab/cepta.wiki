@@ -31,7 +31,8 @@ public class DataProviderWindSpeedDataStream {
 }
 
 ```
-The Parallelism has to be set to 1, because you can not be sure about the order of the streamed elements otherwise.
+The Parallelism has to be set to 1 because you can not be sure about the order of the streamed elements otherwise.
+With parallelism set to 1, you can be sure your events will get to your function in the order you declared your data stream. If parallelism is larger than one, the events are distributed at a non-deterministic order and you can't be sure which event will occur first. 
 
 Note that DataProviders always return Object[][] - for more information see: https://howtodoinjava.com/testng/testng-dataprovider/
 
