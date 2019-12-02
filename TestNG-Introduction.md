@@ -7,6 +7,7 @@ A first look on how TestNG works is given in the wiki page ["TestNG-Framework"](
 ## Attention
 Don't forget to add your test classes to the classes tag in your testng.xml so they are run when you call `mvn test`.
 
+Sometimes travis could have problems with your test groups - we couldn't figure out yet why. So when your test on travis fail, consider this fact.
 
 ## Set up Environment / Mock Data
 To test operations on data streams we need some data we can test with. TestNG comes with the feature of DataProviders, which can be used to test methods with different data sets.
