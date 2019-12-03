@@ -1,8 +1,10 @@
-`docker compose` is a handy `python` tool officially maintained by docker that allows to define and run multi-container docker applications.
-It uses a YAML files to configure the application’s services and their relationships between them. 
+#### But what even is `docker-compose`?
+
+`docker-compose` is a handy `python` tool officially maintained by docker that allows to define and run multi-container docker applications.
+It uses a `YAML` files to configure an application’s services and their relationships between them. 
 You create and start all the services from your configuration with a single command. This applies for all developers in the team without the communication overhead and can be useful for streamlining the development environment. See the [documentation](https://docs.docker.com/compose/) to learn more.
 
-## Example:
+#### Example
 ```
 version: "3.6"
 services:
