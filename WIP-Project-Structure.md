@@ -41,6 +41,20 @@ For instructions on how to build the project, see the [README](https://github.co
 
 #### Structural components (WIP)
 As of now, these are the modules:
-
+| Module | Description
+|--------|--------------
+| anubis | Description
+| anubis | Description
+| anubis | Description
+| anubis | Description
+| anubis | Description
+<module>anubis</module>
+  <module>core</module>
+  <module>utils</module>
+  <module>schemas</module>
+  <module>producers</module>
+  <module>frontend</module>
+  <module>config</module>
+ 
 #### Considerations
 There is the possibility to further outsource some modules into their own repositories and link them using [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). 
