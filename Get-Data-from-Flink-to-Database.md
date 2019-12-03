@@ -13,5 +13,5 @@ To actually put the data in the database we need a connection which we acquire f
 after that we stick the query to the connection with a ComputableFuture.
 For the query to be executeg we have to get the QueryResult from the future `CompletableFuture<QueryResult> future = connection.sendPreparedStatement(query)`.
 
-
+Be aware you already need to have the database and table you want to store the data in.
 
