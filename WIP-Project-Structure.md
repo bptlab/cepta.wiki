@@ -41,20 +41,16 @@ For instructions on how to build the project, see the [README](https://github.co
 
 #### Structural components (WIP)
 As of now, these are the modules:
+
 | Module | Description
 |--------|--------------
-| anubis | Description
-| anubis | Description
-| anubis | Description
-| anubis | Description
-| anubis | Description
-<module>anubis</module>
-  <module>core</module>
-  <module>utils</module>
-  <module>schemas</module>
-  <module>producers</module>
-  <module>frontend</module>
-  <module>config</module>
+| anubis | Backend for the cepta web interface
+| core | Stream processing core for the cepta transport monitoring platform
+| utils | Common utility functions used by cepta services
+| schemas | Collection of shared schemas used by cepta services
+| producers | Collection of producers for the cepta streaming pipeline
+| frontend | Webpack based frontend for the cepta web interface
+| config | Common configuration files shared by cepta services
  
 #### Considerations
 There is the possibility to further outsource some modules into their own repositories and link them using [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). 
