@@ -1,6 +1,5 @@
-# How to run/stop our Docker Dev Environment
-An up-to-date guide how to start the docker dev environment can be found in the deployment folder:
-[Deployment ReadMe](https://github.com/bptlab/cepta/tree/master/deployment/dev)
+#### Docker dev environment
+For information regarding the development deployment environment see the guide in 
+[deployment/dev](https://github.com/bptlab/cepta/tree/master/deployment/dev/README.md).
 
-**Be aware**: If you have postgresql locally installed and the database is running you will probably run into problems. So shut down your Postgresql Database before running Docker
-(This problem will be fixed in the near future) 
+**Be aware**: If you have installed postgresql locally, you will want to quit your local instance beforehand to avoid clashes with conflicting ports.
