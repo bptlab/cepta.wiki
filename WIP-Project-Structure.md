@@ -21,7 +21,7 @@ Each parent module then declares its submodules:
   <module>utils</module>
   <module>schemas</module>
   <module>producers</module>
-  <module>frontend</module>
+  <module>osiris</module>
   <module>config</module>
 </modules>
 ```
@@ -33,7 +33,7 @@ Each submodule declares it is a child of it's parent:
   <version>1.0</version>
 </parent>
 
-<artifactId>cepta-utils</artifactId>
+<artifactId>utils</artifactId>
 <version>1.0</version>
 <packaging>jar</packaging>
 ```
@@ -44,12 +44,12 @@ As of now, these are the modules:
 
 | Module | Description
 |--------|--------------
-| anubis | Backend for the cepta web interface
+| osiris | Backend for the cepta web interface
 | core | Stream processing core for the cepta transport monitoring platform
 | utils | Common utility functions used by cepta services
 | schemas | Collection of shared schemas used by cepta services
 | producers | Collection of producers for the cepta streaming pipeline
-| frontend | Webpack based frontend for the cepta web interface
+| anubis | Webpack based frontend for the cepta web interface
 | config | Common configuration files shared by cepta services
  
 #### Considerations
