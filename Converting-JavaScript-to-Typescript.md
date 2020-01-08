@@ -2,7 +2,7 @@ See examples in App.vue, WebSocket.vue, WebSocketDataFeed.vue and BasicTable.vue
 
 [TypeScript reference Guide](https://www.tutorialspoint.com/typescript/index.htm)
 
-[Vue-class-component](https://github.com/vuejs/vue-class-component) This is used for the Typescript Vue Components.
+[Vue-class-component](https://github.com/vuejs/vue-class-component) is used for the Typescript Vue Components.
 
 [Good Tutorial](https://www.sitepoint.com/class-based-vue-js-typescript/)
 
