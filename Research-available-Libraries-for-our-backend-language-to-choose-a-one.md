@@ -1,4 +1,4 @@
-We want to decide which programming language we use for our backend. Therefore we want to save time and trouble later on and research beforehand which needed libraries all of the languages already integrate.
+We want to decide which programming language we will use for our backend. Therefore we want to save time and trouble later on and research beforehand which needed libraries are already developed.
 
 We will need the following libraries for sure:
 
