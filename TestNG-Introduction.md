@@ -51,6 +51,8 @@ E.g.
 ```
 public void testStuff(Object[] input) throws Exception {
   DataStream<T> data = (DataStream<T>) input[0];
+  ...
+}
 ```
 
 ## Create DataStream
