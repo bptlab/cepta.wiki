@@ -40,7 +40,7 @@ With parallelism set to 1, you can be sure your events will get to your function
 Note that DataProviders always return Object[][] - for more information see: https://howtodoinjava.com/testng/testng-dataprovider/
 
 You can cast it's elements to DataStreams in the test with `(DataStream<T>)element`
-# Multiple DataStreams in one test
+### Multiple DataStreams in one test
 To use multiple data streams in one test you can simply add a data provider that returns those streams.
 
 For Example:
