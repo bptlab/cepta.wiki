@@ -12,4 +12,4 @@ Go is becoming a very popular language for microservices due to it's simple natu
 We use Bazel.
 
 #### Command line options?
-Please make your service configurable using environment variables and cli options. And please use   .
+Please make your service configurable using environment variables and cli options. And please use `github.com/urfave/cli/v2` ([documentation](https://github.com/urfave/cli/blob/master/docs/v2/manual.md#getting-started).
