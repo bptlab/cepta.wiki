@@ -9,7 +9,25 @@ Go.
 Go is becoming a very popular language for microservices due to it's simple nature, speed and lightweight deployment. Last but not least, properly learning Go might even get you a (cool) job ;)
 
 #### How do I build my microservice?
-We use Bazel.
+We use [bazel](). Build with `bazel build <something>` and run with `bazel run <something>`, where `<something>` references a location and a target:
+```bash
+# // is the repositories root
+# location is aux/producers/traindataproducer
+# target is traindataproducer
+bazel run //aux/producers/traindataproducer:traindataproducer
+``` 
+A location always holds a `BUILD` file (more on that in the next question), which can define multiple targets.
+If the target and location is equal you can omit specifying the target, which simplifies the above to just:
+```bash
+bazel run //aux/producers/traindataproducer
+``` 
+
+#### How do I build my new microservice?
+To help you build your new microservice, we must understand how bazel works. There is one `WORKSPACE` file in our repositories root, which holds some archives, rules but most importantly the definitions of our dependencies for all of our languages. Then there is a `BUILD` file for each microservice's directory that configures the target and references the dependencies from the `WORKSPACE` file.
+
+If you want to build your new Go service, just have a look at the other existing services and their `BUILD` files. Here is a rough tutorial:
+1. Create your services directory with some go files
+2. Copy a `BUILD` file from another  
 
 #### Command line options?
 Please make your service configurable using environment variables and cli options. And please use [github.com/urfave/cli/v2](https://github.com/urfave/cli/blob/master/docs/v2/manual.md#getting-started). Please make sure your service does allow configuration of at least the following parameters via cli and environment variables:
