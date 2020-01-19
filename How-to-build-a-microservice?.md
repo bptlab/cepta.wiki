@@ -8,8 +8,8 @@ Go.
 #### I love java, why should I use Go?
 Go is becoming a very popular language for microservices due to it's simple nature, speed and lightweight deployment. Last but not least, properly learning Go might even get you a (cool) job ;)
 
-#### How do I build my microservice?
-We use [bazel](). Build with `bazel build <something>` and run with `bazel run <something>`, where `<something>` references a location and a target:
+#### How to run the microservices?
+We use [bazel]() as our build tool. Build with `bazel build <something>` and run with `bazel run <something>`, where `<something>` references a location and a target:
 ```bash
 # // is the repositories root
 # location is aux/producers/traindataproducer
@@ -28,6 +28,15 @@ To help you build your new microservice, we must understand how bazel works. The
 If you want to build your new Go service, just have a look at the other existing services and their `BUILD` files. Here is a rough tutorial:
 1. Create your services directory with some go files
 2. Copy a `BUILD` file from another  
+
+#### Can I start building my JSON REST API yet?
+We decided against using RESTful JSON for microservices in 2020! Please properly define a schema of your service using `protofuf` and use generated `grpc` stubs for a quick start. Our infrastructure supports `grpc` all the way from the frontend.
+
+Here is a rough outline:
+- Have a look at any of `models/grpc/*.proto` and use it as a template for your own service definition.
+- Add an entry to `models/grpc/BUILD` that compiles your service `.proto` schema
+- Add the target to your go services `BUILD` file as a dependency.
+- Have a look at `aux/producers/traindataproducer/BUILD` and `aux/producers/traindataproducer/server.go` as a reference
 
 #### Command line options?
 Please make your service configurable using environment variables and cli options. And please use [github.com/urfave/cli/v2](https://github.com/urfave/cli/blob/master/docs/v2/manual.md#getting-started). Please make sure your service does allow configuration of at least the following parameters via cli and environment variables:
