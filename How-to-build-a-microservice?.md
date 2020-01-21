@@ -59,12 +59,15 @@ import log "github.com/sirupsen/logrus"
 Yes we can! You can use [github.com/uber/jaeger-client-go]() to allow debugging and production monitoring using the distributed `opentracing` system. We might soon add a `jaeger` tracing collector to our infrastructure that will collect your logs.
 
 #### Testing?
-Oh hell yeah! At least we love a robust and relatively safe codebase. Therefore we have to write tests.
-Testing is rather challenging with microservices because you have to mock all of the interfaces to have standalone services that are fully tested. Don't worry though, Unit-Test should be as easy as you are used to it at least. 
+Oh hell yeah! At least we love a robust and relatively safe codebase. That's why we write tests.
+Testing is rather challenging in a microservice environment because you have to mock all the interfaces to have a standalone services that is fully tested. Don't worry though, Unit-Test should be as easy as you are used to it at least. 
 
 **So let's dive right into it (Unit Testing):**
 Test source files are identified by naming conventions, example.go file would have the corresponding example_test.go file in the same directory.
-import "testing" library from go for automated testing of Go packages. It is intended to be used in concert with the “go test” command, which automates execution of any function of the form
+```go
+import "testing"
+``` 
+library from go for automated testing of Go packages. It is intended to be used in concert with the “go test” command, which automates execution of any function of the form
 
 ```go
 func TestXxx(*testing.T)
