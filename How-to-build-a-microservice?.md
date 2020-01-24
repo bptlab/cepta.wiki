@@ -62,6 +62,8 @@ Yes we can! You can use [github.com/uber/jaeger-client-go]() to allow debugging 
 Oh hell yeah! At least we love a robust and relatively safe codebase. That's why we write tests.
 Testing is rather challenging in a microservice environment because you have to mock all the interfaces to have a standalone services that is fully tested. Don't worry though, Unit-Test should be as easy as you are used to it at least. 
 
+[Intro to testing a microservice](https://www.testingexcellence.com/testing-microservices-beginners-guide/)
+
 **So let's dive right into it (Unit Testing):**
 Test source files are identified by naming conventions, example.go file would have the corresponding example_test.go file in the same directory.
 ```go
@@ -72,3 +74,5 @@ library from go for automated testing of Go packages. It is intended to be used 
 ```go
 func TestXxx(*testing.T)
 ```
+
+
