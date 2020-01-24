@@ -67,7 +67,7 @@ Test source files are identified by naming conventions, example.go file would ha
 ```go
 import "testing"
 ``` 
-library from go for automated testing of Go packages. It is intended to be used in concert with the “go test” command, which automates execution of any function of the form
+library from go for automated testing of Go packages. It is intended to be used in connection with the “go test” command, which automates execution of any function of the form
 
 ```go
 func TestXxx(*testing.T)
