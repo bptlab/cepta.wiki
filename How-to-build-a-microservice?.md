@@ -64,7 +64,7 @@ Testing is rather challenging in a microservice environment because you have to 
 
 [Intro to testing a microservice](https://www.testingexcellence.com/testing-microservices-beginners-guide/)
 
-**So let's dive right into it (Unit Testing):**
+**Unit Testing:**
 Test source files are identified by naming conventions, example.go file would have the corresponding example_test.go file in the same directory.
 
 **Integrated Go Library for testing (automated testing of Go packages)**
@@ -77,5 +77,10 @@ It is intended to be used in connection with the “go test” command, which au
 ```go
 func TestXxx(*testing.T)
 ```
+**Component Testing:**
+Test the microservice itself in isolation, mocking of other used microservices is required.
 
+**Integration Testing:**
+Test the inter-service communications.
 
+**End-To-End Testing:**
