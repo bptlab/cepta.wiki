@@ -66,10 +66,13 @@ Testing is rather challenging in a microservice environment because you have to 
 
 **So let's dive right into it (Unit Testing):**
 Test source files are identified by naming conventions, example.go file would have the corresponding example_test.go file in the same directory.
+
+**Integrated Go Library for testing (automated testing of Go packages)**
 ```go
 import "testing"
 ``` 
-library from go for automated testing of Go packages. It is intended to be used in connection with the “go test” command, which automates execution of any function of the form
+
+It is intended to be used in connection with the “go test” command, which automates execution of any function of the following form: 
 
 ```go
 func TestXxx(*testing.T)
