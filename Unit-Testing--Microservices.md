@@ -17,8 +17,8 @@ In the research we found, that unit testing microservice is a controversy topic.
 
 (https://blog.gopheracademy.com/advent-2014/testing-microservices-in-go/)
 
-> Unit Testing
-A microservice may be smaller by definition, but with unit testing, you can go even more granular. A unit test focuses on the smallest part of a testable software to ascertain whether that component works as it should. Renowned software engineer, author, and international speaker Martin Fowler breaks unit testing down into two categories:
+> A microservice may be smaller by definition, but with unit testing, you can go even more granular. A unit test focuses on the smallest part of a testable software to ascertain whether that component works as it should. Renowned software engineer, author, and international speaker Martin Fowler breaks unit testing down into two categories:
+
 Sociable unit testing: This unit testing method tests the behavior of modules by observing changes in their state.
 Solitary unit testing: This method focuses on the interactions and collaborations between an object and its dependencies, which are replaced by test doubles.
 
