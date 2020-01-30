@@ -78,13 +78,9 @@ It is intended to be used in connection with the “go test” command, which au
 func TestXxx(*testing.T)
 ```
 
-We also want to use another popular library for testing in Go because it gives us the ability of assertions and better outputs.
+We also want to use another popular library for testing in Go because it gives us the ability of assertions and generates better outputs and we can create mocks for further testing.
 ```go
 import "github.com/stretchr/testify/assert"
-```
-
-We can also create mocks for further testing. 
-```go
 import "github.com/stretchr/testify/mock"
 ```
 
@@ -94,10 +90,9 @@ import "github.com/vektra/mockery"
 ```
 See the [example](https://github.com/vektra/mockery) on the GitHub page for further usage.
 
-**Component Testing:**
-Test the microservice itself in isolation, mocking of other used microservices is required.
+**Microservice/s need to be testet through:**
+_Component Testing:_ Test the microservice itself in isolation, mocking of other used microservices is required.
 
-**Integration Testing:**
-Test the inter-service communications.
+_Integration Testing:_ for inter-service communication tests.
 
-**End-To-End Testing:**
+_End-To-End Testing:_
