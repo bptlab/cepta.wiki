@@ -91,6 +91,7 @@ import "github.com/vektra/mockery"
 See the [example](https://github.com/vektra/mockery) on the GitHub page for further usage.
 
 **Microservice/s need to be testet through:**
+
 _Component Testing:_ Test the microservice itself in isolation, mocking of other used microservices is required.
 
 _Integration Testing:_ for inter-service communication tests.
