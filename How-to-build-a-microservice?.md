@@ -77,6 +77,23 @@ It is intended to be used in connection with the “go test” command, which au
 ```go
 func TestXxx(*testing.T)
 ```
+
+We also want to use another popular library for testing in Go because it gives us the ability of assertions and better outputs.
+```go
+import "github.com/stretchr/testify/assert"
+```
+
+We can also create mocks for further testing. 
+```go
+import "github.com/stretchr/testify/mock"
+```
+
+A handy tool for generating mocks for golang interfaces is:
+```go
+import "github.com/vektra/mockery"
+```
+See the [example](https://github.com/vektra/mockery) on the GitHub page for further usage.
+
 **Component Testing:**
 Test the microservice itself in isolation, mocking of other used microservices is required.
 
