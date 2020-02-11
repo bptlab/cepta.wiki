@@ -1,3 +1,5 @@
+# WARNING: We no longer use testNG, see jUnit which is very similiar
+
 https://testng.org/doc/documentation-main.html
 (https://www.tutorialspoint.com/testng/index.htm)
 
