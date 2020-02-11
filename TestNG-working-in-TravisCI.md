@@ -1,3 +1,5 @@
+# WARNING: We no longer use testNG, see jUnit which is very similiar
+
 ## Synopsis: 
 The test folder is saved in src and has the same package structure as the actual code.
 The xml files which execute the test files are saved in this test folder. 
