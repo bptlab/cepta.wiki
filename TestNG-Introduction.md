@@ -1,3 +1,5 @@
+# WARNING: We no longer use testNG, see jUnit which is very similiar
+
 # Introduction
 In the following we want to give a short overview on how we want to use TestNG in this project.
 A first look on how TestNG works is given in the wiki page ["TestNG-Framework"](https://github.com/bptlab/cepta/wiki/TestNG-Framework). Please make sure you understand the concepts shown there.
