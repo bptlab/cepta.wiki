@@ -99,4 +99,6 @@ Use following link as a good [reference](https://tutorialedge.net/golang/improvi
 
 _Integration Tests:_ for inter-service communication tests.
 
-_End-To-End Tests:_
+_End-To-End Tests:_ google if you are interested.
+
+Which type of test is suitable? Unit Test? Marc started a great discussion on whether microservices should even be unit tested [here](https://github.com/bptlab/cepta/wiki/Unit-Testing--Microservices).
