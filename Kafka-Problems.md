@@ -13,7 +13,7 @@ Known workarounds:
     ```bash
     ./kafka-topics.sh --zookeeper localhost:2181 --delete --topic '.*'
     ```
-  - Recreate all containers so that zookeeper might forget it existed before:
+  - Recreate all containers so that zookeeper might forget it ever even existed:
     ```
     deployment/dev/devenv.sh up --force-recreate kafka zookeeper kafdrop kafka-manager
     ```
