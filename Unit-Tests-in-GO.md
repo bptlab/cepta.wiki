@@ -1,5 +1,7 @@
 Let's take a look at two example tests from the authentication microservice tests.
 
+All tests have the filename as a base and then an _test.go as an appendix.
+
 First we look at the file accounts_test.go. 
 
 ```go
@@ -39,6 +41,28 @@ After this we declare our result and call our function which we wanna test: Logi
 Internally the Login function calls the database with the exact sql statement we declared in our mocket catcher. 
 We then check if our result has the expected values. If not we call an t.Errorf, which declares the test as failed and print our error message. 
 
+Secondly, let's take a look at controllers_test.go
+
+```go
+func TestCreateAccount(t *testing.T) {
+	var jsonStr = []byte(`{"email": "email@email","password":"password"}`)
+
+	req, err := http.NewRequest("POST", "/api/user/new", bytes.NewBuffer(jsonStr))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	rr := httptest.NewRecorder()
+	handler := http.HandlerFunc(CreateAccount)
+	handler.ServeHTTP(rr, req)
+	if status := rr.Code; status != http.StatusOK {
+		t.Errorf("handler returned wrong status code: got %v want %v",
+			status, http.StatusOK)
+	}
+}
+```
+
+Here we create an jsonStr and an mocked http request for our function. After this we directly call the function with an http handler and once again check, if our result match the expected value. With t.Errorf we call if the test has failed and provide an message what went wrong. 
 
 
 
