@@ -2,7 +2,8 @@ Let's take a look at two example tests from the authentication microservice test
 
 First we look at the file accounts_test.go. 
 
-`func SetupTests() { // or *gorm.DB
+`
+func SetupTests() { // or *gorm.DB
 	mocket.Catcher.Register() // Safe register. Allowed multiple calls to save
 	// GORM
 	db, err := gorm.Open(mocket.DriverName, "connection_string") // Can be any connection string
