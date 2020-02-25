@@ -10,7 +10,8 @@ func SetupTests() {
 		print(err)
 	}
 	DB = db
-}```
+}
+```
 
 Here we have our SetUp function for our tests in this file. Because the accounts model manages database actions, we need a mocked database. For this we use 'mocket'. In the first we register the mocket catcher, which listens for sql querys from our funcions. After this we initialize a grom db instance. 
 
