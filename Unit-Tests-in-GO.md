@@ -19,7 +19,8 @@ With this setup our tests a good to go!
 
 An example test look like this: 
 
-`func TestCorrectLogin(t *testing.T) {
+```go
+func TestCorrectLogin(t *testing.T) {
 	SetupTests()
 	hashedPassword, _ := bcrypt.GenerateFromPassword([]byte("password"), bcrypt.DefaultCost)
 	testPassword := string(hashedPassword)
@@ -29,7 +30,8 @@ An example test look like this:
 	if (result["message"]) != "Logged In" {
 		t.Errorf("Not Logged In correctly! Got '%v'", result["message"])
 	}
-}`
+}
+```
 
 As you can see from the test name, all tests start with a "Test" and then the what is about to be tested. As a parameter we have "t *testing", which every test needs. Then we call our setup and create a testPassword for our function which is going to be tested. We then create a commonReply, which is the answer our mocked database will provide if our catcher catches a matching sql query. This can be seen in the next line. 
 
