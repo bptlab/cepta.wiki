@@ -20,3 +20,5 @@ In the research we found, that unit testing microservice is a controversial topi
 > Solitary unit testing: This method focuses on the interactions and collaborations between an object and its dependencies, which are replaced by test doubles.
 
 (https://www.freecodecamp.org/news/these-are-the-most-effective-microservice-testing-strategies-according-to-the-experts-6fb584f2edde/)
+
+
