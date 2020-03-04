@@ -17,7 +17,10 @@ func SetupTests() {
 
 Here we have our SetUp function for our tests in this file. Because the accounts model manages database actions, we need a mocked database. For this we use 'mocket'. In the first we register the mocket catcher, which listens for sql querys from our funcions. After this we initialize a grom db instance. 
 
-With this setup our tests a good to go! 
+If we want to log which queries come to our db, we can enable logging of that by adding `DB.LogMode(true)`. The Catcher has logging, too. We can enable it by adding `mocket.Catcher.Logging = true`.
+We can enable logging exclusively for single tests by adding those lines not to the setup, but to the tests we want to log.
+
+With this setup our tests are good to go! 
 
 An example test look like this: 
 
@@ -35,7 +38,7 @@ func TestCorrectLogin(t *testing.T) {
 }
 ```
 
-As you can see from the test name, all tests start with a "Test" and then the what is about to be tested. As a parameter we have "t *testing", which every test needs. Then we call our setup and create a testPassword for our function which is going to be tested. We then create a commonReply, which is the answer our mocked database will provide if our catcher catches a matching sql query. This can be seen in the next line. 
+As you can see from the test name, all tests start with a "Test" and then the what is about to be tested. As a parameter we have "t *testing", which every test needs. Then we call our setup and create a testPassword for our function which is going to be tested. We then create a commonReply, which is the answer our mocked database will provide if our catcher catches a matching sql query. This can be seen in the next line. If you want the mock db to return an array, there should be no spaces between the array's entries.
 
 After this we declare our result and call our function which we wanna test: Login
 Internally the Login function calls the database with the exact sql statement we declared in our mocket catcher. 
