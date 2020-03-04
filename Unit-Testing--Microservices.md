@@ -21,4 +21,36 @@ In the research we found, that unit testing microservice is a controversial topi
 
 (https://www.freecodecamp.org/news/these-are-the-most-effective-microservice-testing-strategies-according-to-the-experts-6fb584f2edde/)
 
+## Example
+You can see example tests for the user management microservice, currently located in osiris.
 
+There, a mock connection is established, so the service server feels like in an actual environment.
+
+```
+func SetUpServerConnection() {
+	lis = bufconn.Listen(bufSize)
+	s := grpc.NewServer()
+	pb.RegisterUserManagementServer(s, &server{db: ldb})
+	go func() {
+		if err := s.Serve(lis); err != nil {
+			fmt.Printf("Server exited with error: %v", err)
+		}
+	}()
+}
+```
+
+For sending requests/grpc calls we need to create a client:
+```
+ctx := context.Background()
+conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithDialer(bufDialer), grpc.WithInsecure())
+if err != nil {
+	t.Fatalf("Failed to dial bufnet: %v", err)
+}
+defer conn.Close()
+client := pb.NewUserManagementClient(conn)
+```
+Now we can assemble a request and send it to the service (e.g. a request to get all user data by sending the user's id):
+```
+request := &pb.UserId{ Value: 1,}
+response, err := client.GetUser(context.Background(), request)
+```
