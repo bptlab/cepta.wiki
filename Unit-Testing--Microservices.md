@@ -26,7 +26,7 @@ You can see example tests for the user management microservice, currently locate
 
 There, a mock connection is established, so the service server feels like in an actual environment.
 
-```
+```go
 func SetUpServerConnection() {
 	lis = bufconn.Listen(bufSize)
 	s := grpc.NewServer()
@@ -40,7 +40,7 @@ func SetUpServerConnection() {
 ```
 
 For sending requests/grpc calls we need to create a client:
-```
+```go
 ctx := context.Background()
 conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithDialer(bufDialer), grpc.WithInsecure())
 if err != nil {
@@ -50,7 +50,7 @@ defer conn.Close()
 client := pb.NewUserManagementClient(conn)
 ```
 Now we can assemble a request and send it to the service (e.g. a request to get all user data by sending the user's id):
-```
+```go
 request := &pb.UserId{ Value: 1,}
 response, err := client.GetUser(context.Background(), request)
 ```
