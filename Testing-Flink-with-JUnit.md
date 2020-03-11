@@ -1,78 +1,47 @@
-# WARNING: We no longer use testNG, see jUnit which is very similiar
-
 # Introduction
-In the following we want to give a short overview on how we want to use TestNG in this project.
-A first look on how TestNG works is given in the wiki page ["TestNG-Framework"](https://github.com/bptlab/cepta/wiki/TestNG-Framework). Please make sure you understand the concepts shown there.
+In the following we want to give a short overview on how we want to use [JUnit](https://junit.org/junit4/) to test our implementations in Flink.
 
 # How to test on DataStreams
 
-## Attention
-Don't forget to add your test classes to the classes tag in your testng.xml so they are run when you call `mvn test`.
-
-Sometimes travis could have problems with your test groups - we couldn't figure out yet why. So when your test on travis fail, consider this fact.
-
 ## Set up Environment / Mock Data
-To test operations on data streams we need some data we can test with. TestNG comes with the feature of DataProviders, which can be used to test methods with different data sets.
+To test operations on data streams we need some data we can test with. We decided to create data provider classes with methods to provide different data streams.
 
-As always in flink we need an ExecutionEnvironment to create our DataStreams. After this, we can set up multiple different data sets, which will be all passed to our test separately. The test runs with each data set alone. So when we specify three data sets our test will run three times. 
-
-In our case a dataset is one DataStream. Note that each element of the DataStream is in our context an event.
+As always in Flink we need an ExecutionEnvironment to create our DataStreams. After this, we can set up our data set.
 
 ```
 
-public class DataProviderWindSpeedDataStream {
-  @DataProvider(name = "data-provider")
-  public static Object[][] dataProviderMethod()
+public class WindSpeedDataProvider {
+  public static DataStream<Integer> dataProviderMethod()
   {
     StreamExecutionEnvironment env;
     env = StreamExecutionEnvironment.createLocalEnvironment();
     // set Parallelism to 1 so make sure the test data is transfered in the right order
     env.setParallelism(1);
-    DataStream<Integer> windspeed1 = env.fromElements(5,4,4);
-    DataStream<Integer> windspeed2 = env.fromElements( 1,2,3,4,5,4,3,2,1);
-    DataStream<Integer> windspeed3 = env.fromElements( 1, 4,4,5,1);
-    return new Object[][] { { windspeed1 }, { windspeed2 }, {windspeed3} };
+    DataStream<Integer> windspeed = env.fromElements(5,4,4);
+    return windspeed;
   }
 }
 
 ```
 Parallelism has to be set to 1 because you can not be sure about the order of the streamed elements otherwise.
-With parallelism set to 1, you can be sure your events will get to your function in the order you declared your data stream. If parallelism is larger than one, the events are distributed at a non-deterministic order and you can't be sure which event will occur first. 
+With parallelism set to 1, you can be sure your events will get to your function in the order you declared in your data stream. If parallelism is larger than one, the events are distributed at a non-deterministic order and you can't be sure which event will occur first. 
 
-Note that DataProviders always return Object[][] - for more information see: https://howtodoinjava.com/testng/testng-dataprovider/
-
-You can cast it's elements to DataStreams in the test with `(DataStream<T>)element`
-### Multiple DataStreams in one test
-To use multiple data streams in one test you can simply add a data provider that returns those streams.
-
-For Example:
-`return new Object[][] { {stream1, stream2} };`
-
-To use those streams in the test you accept an `Object[]` as input and access the stream via their index.
-E.g. 
-```
-public void testStuff(Object[] input) throws Exception {
-  DataStream<T> data = (DataStream<T>) input[0];
-  ...
-}
-```
-
-## Create DataStream
+## Create a DataStream
 To create a data stream with elements of a given _Type_ you can use the following method.
 ```
 DataStream<Type> stream = env.fromElements(el1, el2, el3,...);
 ```
 See more details and other methods like _fromElements()_ or _fromCollection()_ at https://ci.apache.org/projects/flink/flink-docs-stable/api/java/org/apache/flink/streaming/api/environment/StreamExecutionEnvironment.html#fromElements-OUT...-
 
-## Let your test use the DataProvider
+## Use the data in your test
 
-With your DataProvider ready to go, you need to connect your test with your DataProvider. 
+With your DataProvider ready to go, you only need to call its functions to fetch the data. 
 
 ```
 public class DetectAgentTests {
   // tests our custom filter agent, which filters all integers larger than 3
-  @Test(dataProvider = "data-provider", dataProviderClass = DataProviderWindSpeedDataStream.class)
-  public void testStormFilter(DataStream<Integer> windspeed) throws IOException {
+  public void testStormFilter() throws IOException {
+  DataStream<integer> windspeed = WindSpeedDataProvider.dataProviderMethod();
   [...]
 }
 ```
@@ -95,12 +64,17 @@ while (testOutputIterator.hasNext()) {
 }
 ```
 ## Compare with expected output
-To compare your test output with the expected result just put the expected elements in a _Collection_. Then you have to compare them.
+To compare your test output with the expected result put the expected elements in a _Collection_ and compare it with the collected one.
 ```
 Assert.assertTrue(CollectionUtils.isEqualCollection(expectedCollection, testOutputList));
 ```
 _CollectionUtils.isEqualCollection()_ considers the elements and their cardinality in the collections.
 
+## Attention
+- Sometimes you need to iterate over a stream to make flink understand it has to actually give the events of a 
+stream. Otherwise it can happen that your functions appear to operate on empty streams.
+- Collecting a stream strips it of its ability to provide the events, so you should iterate only after doing all that you wanted to do with the stream.
+- `dataStream.print()` can print a stream. This is an operation that has to be done before collecting the stream with an iterator
 
 # Conventions
 ## What to test
