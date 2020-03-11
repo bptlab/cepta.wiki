@@ -8,8 +8,7 @@ To test operations on data streams we need some data we can test with. We decide
 
 As always in Flink we need an ExecutionEnvironment to create our DataStreams. After this, we can set up our data set.
 
-```
-
+```java
 public class WindSpeedDataProvider {
   public static DataStream<Integer> dataProviderMethod()
   {
@@ -21,14 +20,13 @@ public class WindSpeedDataProvider {
     return windspeed;
   }
 }
-
 ```
 Parallelism has to be set to 1 because you can not be sure about the order of the streamed elements otherwise.
 With parallelism set to 1, you can be sure your events will get to your function in the order you declared in your data stream. If parallelism is larger than one, the events are distributed at a non-deterministic order and you can't be sure which event will occur first. 
 
 ## Create a DataStream
 To create a data stream with elements of a given _Type_ you can use the following method.
-```
+```java
 DataStream<Type> stream = env.fromElements(el1, el2, el3,...);
 ```
 See more details and other methods like _fromElements()_ or _fromCollection()_ at https://ci.apache.org/projects/flink/flink-docs-stable/api/java/org/apache/flink/streaming/api/environment/StreamExecutionEnvironment.html#fromElements-OUT...-
@@ -37,7 +35,7 @@ See more details and other methods like _fromElements()_ or _fromCollection()_ a
 
 With your DataProvider ready to go, you only need to call its functions to fetch the data. 
 
-```
+```java
 public class DetectAgentTests {
   // tests our custom filter agent, which filters all integers larger than 3
   public void testStormFilter() throws IOException {
@@ -54,7 +52,7 @@ Now you can operate away on the DataStream with whatever you want to test. If yo
 
 ## Get data from stream to collection
 To test whether our Stream has what we want, its elements will be collected. This happens through putting everything in an Iterator so we can iterate over the elements later and put them into an _ArrayList_ (or other _Collection_).
-```
+```java
 ArrayList<Integer> testOutputList = new ArrayList<>();
 
 Iterator<Integer> testOutputIterator = DataStreamUtils.collect(StreamingJob.stormFilter(windspeed));
@@ -65,7 +63,7 @@ while (testOutputIterator.hasNext()) {
 ```
 ## Compare with expected output
 To compare your test output with the expected result put the expected elements in a _Collection_ and compare it with the collected one.
-```
+```java
 Assert.assertTrue(CollectionUtils.isEqualCollection(expectedCollection, testOutputList));
 ```
 _CollectionUtils.isEqualCollection()_ considers the elements and their cardinality in the collections.
@@ -96,31 +94,4 @@ You will probably notice when some of this does not work.
 Put tests in classes depending on what they test (e.g. DetectAgentTests). The class should consist of a noun followed by "Tests".
 
 Test methods should be named "test" followed by what it tests. E.g. "testStormFilter".
-
-You can and should group tests logically together so that one can choose by group which functionality should be tested. Name the groups so that it is easy to determine what component is tested by the tests in this group.
-
-An example how to group test would be like this: 
-
-```
-@Test(groups = {"include-test-wind"})
-  public void testStormFilter() {
-  }
-```
-
-You can combine these parameters with others like the DataProvider. 
-
-```
-@Test(
-      groups = {"include-test-wind"},
-      dataProvider = "data-provider",
-      dataProviderClass = DataProviderWindSpeedDataStream.class)
-  public void testStormFilter(DataStream<Integer> windspeed) throws IOException {
-  }
-```
-
-If a specific setUp method is needed for a group include it in that. If it is a set up for the whole class, put it in the group "setUp-global".
-
-When creating a DataProvider for your test, the DataProvider class should start with "DataProvider" followed by what exact data this DataProvider is providing. E.g. "DataProviderSingleRisingDataStream"
-
-Also consider using existing DataProvider, when they exist to reduce duplicate code. 
 
