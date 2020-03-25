@@ -24,7 +24,7 @@ these expressions can then be put into functions, for example if we want to filt
 
 `db.getCollection('livetraindata').find({firstTrainNumber: 49050})`
 
-There are many different SQL-like operators like _and_, _or_.
+There are many different operators like _$and_, _$or_, _$match_ (which is the SQL-where) 
 
 If we want to query for two possible trainIds, we would write it like this:
 
