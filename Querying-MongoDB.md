@@ -51,10 +51,10 @@ db.getCollection('livetraindata').aggregate([
     },
     {$lookup : 
         {
-        "localField": "locationId",
-        "from": "locationdata",
-        "foreignField": "id",
-        "as": "locationdata"
+        localField: "locationId",
+        from: "locationdata",
+        foreignField: "id",
+        as: "locationdata"
         }
     },
 
