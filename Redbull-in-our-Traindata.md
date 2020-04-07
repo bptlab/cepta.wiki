@@ -8,8 +8,7 @@ We would like to create a query like the following (pseudo) SQL:
 SELECT euroRailRunId
 FROM traininformationdata
 JOIN redbull ON trainId
-JOIN locations ON locationId
-WHERE country = "GER", ="CH", = "AT"
+WHERE locationId = id("Buchs SG") OR locationId = id("Ludesch")
 ```
 
 ### finding the locations
@@ -35,6 +34,8 @@ I did that via a regex, as I could not find the "Buchs (SG)" in the database:
 db.getCollection('locationdata').find({nameLong : {$regex: "Buchs"}})
 ```
 
+We then grab their IDs.
+
 ### creating the mongo query
 
 We can join collections with the $lookup`` operator. Unlike in SQL however, the result can contain documents that had no matches in the joined collection, so we need to `$match` those out.
@@ -43,7 +44,7 @@ The following query _should_ work, but is incredibly slow right now:
 
 
 ```
-db.getCollection('livetraindata').aggregate([
+db.getCollection('traininformationdata').aggregate([
       {$lookup : 
             {
             localField: "trainNumberReference",
@@ -58,29 +59,21 @@ db.getCollection('livetraindata').aggregate([
                 {$not: {$size: 0}}
             }    
         },
-       
-    {$lookup : 
-        {
-        localField: "locationId",
-        from: "dach_locations",
-        foreignField: "id",
-        as: "locationdata"
-        }
-    },
-    {$match:
-        {locationdata : 
-            {$size: 1}
-        }    
-    },
-    {$match :
-        {$or : [
-                {"locationdata.nameLong" : "Buchs SG"},
-                {"locationdata.nameLong" : "Ludesch"}
-        ]}  
-    },
+        {$match:
+            {$or: [
+        
+                {startLocationid: 4006470},
+                {endLocationid: 4006470},
+            ]} 
+        },
+   { $project: {"euroRailRunId" : 1} },
 ])
 ```
 
-We somehow need to change the last part where we match stations.
+This will give us all the euroRailRunIds of the Redbull trains. We can then use 
+```
+{$out: "redbull_euroRailRunIds"}
+```
+to save them to their own collection.
 
 
