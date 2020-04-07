@@ -42,7 +42,7 @@ We then grab their IDs. Just hardcoding for two locations is much faster than ma
 
 ### Finding The EuroRailRunIds
 
-We can join collections with the $lookup`` operator. Unlike in SQL however, the result can contain documents that had no matches in the joined collection, so we need to `$match` those out.
+We can join collections with the ``$lookup`` operator. Unlike in SQL however, the result can contain documents that had no matches in the joined collection, so we need to `$match` those out.
 
 ```
 db.getCollection('traininformationdata').aggregate([
@@ -62,7 +62,8 @@ db.getCollection('traininformationdata').aggregate([
         },
         {$match:
             {$or: [
-        
+                {startLocationid: 58},
+                {endLocationid: 58},
                 {startLocationid: 4006470},
                 {endLocationid: 4006470},
             ]} 
