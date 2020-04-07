@@ -14,5 +14,5 @@ Additionally int gets parsed as decimal if normal int parsing fails (some tables
 `float64 -> math.MaxFloat64 = 1.7976931348623157e+308`
 
 ### Timestamp
-`time -> nil `
+`time -> nil ` and these null-values will be omitted when loading the data into the database. 
 
