@@ -2,6 +2,10 @@
 
 After consulting the included README.md we will notice that Redbull trains travel through Germany, Austria and Switzerland.
 
+## ... In TrainInformationData
+
+TrainInformation-Events include live-events aswell as planned-events. So by finding the traininformation-events we should later be able to find those aswell. This is why we start with the TrainInformationData:
+
 We would like to create a query like the following (pseudo) SQL:
 
 ```
@@ -11,7 +15,7 @@ JOIN redbull ON trainId
 WHERE locationId = id("Buchs SG") OR locationId = id("Ludesch")
 ```
 
-### finding the locations
+### Finding The LocationIds
 We first create a new table which only includes the locations from the mentioned countries:
 ```
 
@@ -34,9 +38,9 @@ I did that via a regex, as I could not find the "Buchs (SG)" in the database:
 db.getCollection('locationdata').find({nameLong : {$regex: "Buchs"}})
 ```
 
-We then grab their IDs.
+We then grab their IDs. Just hardcoding for two locations is much faster than making a join over them.
 
-### creating the mongo query
+### Finding The EuroRailRunIds
 
 We can join collections with the $lookup`` operator. Unlike in SQL however, the result can contain documents that had no matches in the joined collection, so we need to `$match` those out.
 
@@ -71,9 +75,9 @@ This will give us all the euroRailRunIds of the Redbull trains. We can then use
 ```
 {$out: "redbull_euroRailRunIds"}
 ```
-to save them to their own collection.
+in the aggregation pipeline to save them to their own collection.
 
-### creating a subset of traininformationdata
+### Creating A Subset Of TrainInformationData
 
 We can now use these euroRailRunIds to create a managable collection that includes all events for the redbull traindata. 
 
