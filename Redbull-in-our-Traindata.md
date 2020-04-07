@@ -40,9 +40,6 @@ We then grab their IDs.
 
 We can join collections with the $lookup`` operator. Unlike in SQL however, the result can contain documents that had no matches in the joined collection, so we need to `$match` those out.
 
-The following query _should_ work, but is incredibly slow right now:
-
-
 ```
 db.getCollection('traininformationdata').aggregate([
       {$lookup : 
