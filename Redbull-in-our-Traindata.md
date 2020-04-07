@@ -76,4 +76,32 @@ This will give us all the euroRailRunIds of the Redbull trains. We can then use
 ```
 to save them to their own collection.
 
+### creating a subset of traininformationdata
+
+We can now use these euroRailRunIds to create a managable collection that includes all events for the redbull traindata. 
+
+```
+db.getCollection('traininformationdata').aggregate([
+      {$lookup : 
+            {
+            localField: "euroRailRunId",
+            from: "redbull_euroRailRunIds",
+            foreignField: "euroRailRunId",
+            as: "errid"
+            }
+       },
+       
+       {$match:
+            {errid : 
+                {$not: {$size: 0}}
+            }    
+        },
+       {$project: {"errid" : 0}},
+       {$out: "redbull_traininformationdata"}
+
+])
+```
+
+the `$project` operator is used to omit the joined field.
+
 
