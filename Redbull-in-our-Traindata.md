@@ -106,100 +106,33 @@ db.getCollection('traininformationdata').aggregate([
 
 the `$project` operator is used to omit the joined field.
 
-### ... in LiveTrainData and PlannedTrainData
+## Recreating A Whole TrainRun
 
-We collect all locations by using `db.redbull_traininformation.distinct("startLocationId")` and `db.redbull_traininformation.distinct("endLocationId")`.
+Now that we have the euroRailRunIds we can choose on of those to get the whole trainrun.
 
-Now we can match the events against the redbull trainIds and the locations to get the relevant events:
+## Getting The TrainSections
+
+First, we query for all Trainsections of one euroRailRun (e.g. 37617345):
 
 ```
-db.getCollection('plannedtraindata').aggregate([
-{$match: 
-    {$or: [
-        {trainId : 49050},
-        {trainId : 49051},
-        {trainId : 49052},
-        {trainId : 49053},
-        {trainId : 49054},
-        {trainId : 49054},
-        {trainId : 49055},
-        {trainId : 49056},
-        {trainId : 49056},
-        {trainId : 49057},
-        {trainId : 49058},
-        {trainId : 49059},
-        {trainId : 49060},
-        {trainId : 49061},
-        {trainId : 49062},
-        {trainId : 49063},
-        {trainId : 49064},
-        {trainId : 49066},
-        {trainId : 60055},
-        {trainId : 60065},
-        {trainId : 60067},
-        {trainId : 60076},
-        {trainId : 60486},
-        {trainId : 60487},
-        {trainId : 60489}      
-    ]}    
-},
-
-{$match: 
-    {$or: [
-        {stationId: 40},
-        {stationId: 800055},
-        {stationId: 800061},
-        {stationId: 4000248},
-        {stationId: 4000322},
-        {stationId: 4000378},
-        {stationId: 4000426},
-        {stationId: 4000428},
-        {stationId: 4000518},
-        {stationId: 4000564},
-        {stationId: 4001140},
-        {stationId: 4001770},
-        {stationId: 4001854},
-        {stationId: 4003188},
-        {stationId: 4003298},
-        {stationId: 4003340},
-        {stationId: 4003384},
-        {stationId: 4003394},
-        {stationId: 4004356},
-        {stationId: 4004966},
-        {stationId: 4004986},
-        {stationId: 4005028},
-        {stationId: 4005072},
-        {stationId: 4018862},
-        {stationId: 4019382},
-        {stationId: 4022032},
-        {stationId: 4023336},
-        {stationId: 4024142},
-        {stationId: 4040214},
-        {stationId: 4040820},
-        {stationId: 4093943},
-        {stationId: 4193389},
-        {stationId: 4193392},
-        {stationId: 4193393},
-        {stationId: 4193427},
-        {stationId: 4193475},
-        {stationId: 4193482},
-        {stationId: 4193505},
-        {stationId: 4199849},
-        {stationId: 58},
-        {stationId: 800041},
-        {stationId: 4000426},
-        {stationId: 4000428},
-        {stationId: 4000562},
-        {stationId: 4003232},
-        {stationId: 4005028},
-        {stationId: 4005072},
-        {stationId: 4005760},
-        {stationId: 4022026},
-        {stationId: 4025742},
-        {stationId: 4193427}
-        
-    ]}    
-},
-{$out: "redbull_plannedtraindata"}
-])
+db.getCollection('traininformationdata').find({euroRailRunId:37617345})
 ```
+
+This will list the trainsections of this trainrun. 
+_This can contain duplicates!_
+
+### Getting the LiveTrainEvents
+
+We need the `id` from the sections.
+We can then query for those to find
+
+... the events in LiveTrainData:
+```
+db.getCollection('livetraindata').find({
+    $or:[
+    {trainSectionId: 45592605}, {trainSectionId:45575770}
+    ]
+    
+    }).sort({eventTime:1})
+```
+
