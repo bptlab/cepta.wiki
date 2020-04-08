@@ -122,18 +122,18 @@ the `$project` operator is used to omit the joined field.
 
 ## Recreating A Whole TrainRun
 
-Now that we have the euroRailRunIds we can choose on of those to get the whole trainrun.
+We now have the sectionIds to one trainRun in `redbull_euroRailRunIds_with_sectionIds`.
+We can choose one trainRun and grab the included sectionIds and query for alle LiveEvents or PlanEvents:
 
-## Getting The TrainSections
+### Getting The TrainSections
 
 First, we query for all Trainsections of one euroRailRun (e.g. 37617345):
 
 ```
-db.getCollection('traininformationdata').find({euroRailRunId:37617345})
+db.getCollection('redbull_euroRailRunIds_with_sectionIds').find({_id:37617345})
 ```
 
 This will list the trainsections of this trainrun. 
-_This can contain duplicates!_
 
 ### Getting the LiveTrainEvents
 
@@ -142,19 +142,56 @@ We can then query for those to find
 
 ... the events in LiveTrainData:
 ```
-db.getCollection('livetraindata').find({
-    $or:[
-    {trainSectionId: 45592605}, {trainSectionId:45575770}
-    ]
-    
-    }).sort({eventTime:1})
+db.getCollection('livetraindata').aggregate([
+    {$match:
+        {$or:[
+                {trainSectionId: 45592605},
+                {trainSectionId: 45575770},
+        ]}
+    },
+    {$sort: {eventTime:1}},
+    {$project: {ruId:0 ,followingImId:0, imId:0, id:0, _id:0}},
+    {$lookup : 
+        {
+		localField: "stationId",
+        from: "locationdata",
+        foreignField: "id",
+        as: "stationInfo"
+        }
+    },
+    {$addFields: 
+        {
+            "locationName": "$stationInfo.nameLong",
+            "locationCountry": "$stationInfo.country"
+        }
+    }
+])
 ```
 ...or in PlannedTrainData:
 ```
-db.getCollection('plannedtraindata').find({
-    $or:[
-    {trainSectionId: 45592605}, {trainSectionId:45575770}
-    ]
-    
-    }).sort({plannedEventTime: 1})
+
+db.getCollection('plannedtraindata').aggregate([
+    {$match:
+        {$or:[
+                {trainSectionId: 45592605},
+                {trainSectionId: 45575770},
+        ]}
+    },
+    {$sort: {plannedEventTime:1}},
+    {$project: {ruId:0 ,followingImId:0, imId:0, id:0, _id:0}},
+    {$lookup : 
+        {
+		localField: "stationId",
+        from: "locationdata",
+        foreignField: "id",
+        as: "stationInfo"
+        }
+    },
+    {$addFields: 
+        {
+            "locationName": "$stationInfo.nameLong",
+            "locationCountry": "$stationInfo.country"
+        }
+    }
+])
 ```
