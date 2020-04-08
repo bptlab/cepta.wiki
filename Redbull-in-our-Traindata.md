@@ -135,4 +135,12 @@ db.getCollection('livetraindata').find({
     
     }).sort({eventTime:1})
 ```
-
+...or in PlannedTrainData:
+```
+db.getCollection('plannedtraindata').find({
+    $or:[
+    {trainSectionId: 45592605}, {trainSectionId:45575770}
+    ]
+    
+    }).sort({plannedEventTime: 1})
+```
