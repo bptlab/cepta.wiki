@@ -78,6 +78,20 @@ This will give us all the euroRailRunIds of the Redbull trains. We can then use
 ```
 in the aggregation pipeline to save them to their own collection.
 
+We can then also group up the euroRailRunIds with the sections:
+```
+db.getCollection('redbull_traininformationdata').aggregate([
+{$group: 
+            {
+                _id: "$euroRailRunId",
+                sectionIds: {$addToSet: "$id"}
+            }
+        },
+{$out: "redbull_euroRailRunIds_with_sectionIds"}
+
+])
+```
+
 ### Creating A Subset Of TrainInformationData
 
 We can now use these euroRailRunIds to create a managable collection that includes all events for the redbull traindata. 
