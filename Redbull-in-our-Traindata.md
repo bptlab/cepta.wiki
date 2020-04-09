@@ -133,12 +133,11 @@ First, we query for all Trainsections of one euroRailRun (e.g. 37617345):
 db.getCollection('redbull_euroRailRunIds_with_sectionIds').find({_id:37617345})
 ```
 
-This will list the trainsections of this trainrun. 
+This will list the trainsections of this trainrun (e.g. in this case 45592605 and 45575770)
 
 ### Getting the LiveTrainEvents
 
-We need the `id` from the sections.
-We can then query for those to find
+We can then query for those:
 
 ... the events in LiveTrainData:
 ```
