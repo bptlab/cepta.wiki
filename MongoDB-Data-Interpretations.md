@@ -8,7 +8,7 @@ If strings can't be parsed into **TYPE** it will be set to _VALUE_ instead to re
 
  `int64 -> math.MinInt64 = -9223372036854775808`
 
-Additionally int gets parsed as decimal if normal int parsing fails (some tables stabe the delay as 10.0 instead of 10 for a 10 min delay)
+Additionally int gets parsed as decimal if normal int parsing fails (some tables state the delay as 10.0 instead of 10 for a 10 min delay)
 
 ### Float64
 `float64 -> math.MaxFloat64 = 1.7976931348623157e+308`
